@@ -1,0 +1,3279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CONCERT WORLD TOUR｜官方周邊快閃店總指揮</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0E0B1A;
+      --bg-grad: radial-gradient(circle at 50% 0%, #241744 0%, #120E24 52%, #090712 100%);
+      --card: rgba(25, 20, 46, 0.90);
+      --card-solid: #1B1533;
+      --border: rgba(186, 146, 255, 0.24);
+      --border-glow: rgba(212, 165, 255, 0.55);
+      --text: #F7F4FF;
+      --text-sub: #A99EC4;
+      --stage-purple: #9D4EDD;
+      --stage-violet: #7B2CBF;
+      --stage-pink: #FF4D94;
+      --stage-gold: #FFD166;
+      --emerald: #38E4AE;
+      --blue: #56CFE1;
+      --danger: #EF4444;
+      --shadow-card: 0 12px 32px rgba(5, 3, 14, 0.55);
+      --glow-purple: 0 0 24px rgba(157, 78, 221, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    body {
+      background: var(--bg-deep);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 14px 14px 36px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif { font-family: 'Noto Serif TC', serif; }
+    .cinzel { font-family: 'Cinzel', serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    /* =========================================================
+       開局前人員與櫃檯配置畫面 (Setup Screen)
+       ========================================================= */
+    .setup-screen {
+      width: 100%;
+      max-width: 620px;
+      margin: auto;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border-glow);
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), var(--glow-purple);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .setup-screen.hidden { display: none; }
+
+    .setup-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(157, 78, 221, 0.25);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      color: var(--stage-gold);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .setup-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: #FFF;
+      line-height: 1.3;
+    }
+
+    .setup-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+
+    .setup-card {
+      background: rgba(15, 11, 29, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .setup-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .setup-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: #FFF;
+    }
+    .setup-cost {
+      font-size: 12.5px;
+      color: var(--stage-gold);
+      font-weight: 700;
+    }
+
+    .stepper-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 14px;
+      padding: 8px 14px;
+    }
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--stage-purple), var(--stage-violet));
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFF;
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .step-btn:hover:not(:disabled) { transform: scale(1.06); }
+    .step-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+    .step-val {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--stage-gold);
+    }
+
+    .budget-preview {
+      background: linear-gradient(135deg, rgba(105, 35, 184, 0.45), rgba(201, 59, 139, 0.35));
+      border: 1px solid rgba(255, 209, 102, 0.4);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .start-game-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #FFE082 0%, #FFD166 100%);
+      color: #1F1135;
+      border: none;
+      border-radius: 16px;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 209, 102, 0.4);
+      transition: transform 0.16s;
+    }
+    .start-game-btn:hover { transform: translateY(-2px); }
+
+    /* =========================================================
+       主遊戲介面 (Main Game Container)
+       ========================================================= */
+    .app-container {
+      width: 100%;
+      max-width: 780px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .app-container.active { display: flex; }
+
+    /* 1. 頂部時間與巡演標題列 */
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .time-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .day-block {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      font-weight: 700;
+      color: var(--text-sub);
+      font-size: 13px;
+    }
+    .day-block .big-num {
+      font-family: 'Cinzel', 'Noto Serif TC', serif;
+      font-size: 28px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #FFF 20%, var(--stage-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+
+    .v-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--border);
+    }
+
+    .clock-block {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stage-badge {
+      font-size: 20px;
+      filter: drop-shadow(0 0 8px rgba(157, 78, 221, 0.8));
+    }
+    .clock-main {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: #FFFFFF;
+    }
+    .clock-sub {
+      font-size: 11px;
+      color: var(--stage-gold);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .circle-tool-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      color: var(--text);
+      backdrop-filter: blur(8px);
+      position: relative;
+    }
+    .circle-tool-btn:hover { transform: translateY(-2px); border-color: var(--stage-gold); }
+    .circle-tool-btn.active { background: rgba(157, 78, 221, 0.32); border-color: var(--stage-purple); color: #FFF; }
+    .restock-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--stage-pink);
+      box-shadow: 0 0 8px var(--stage-pink);
+      display: none;
+    }
+    .restock-dot.show { display: block; animation: pulseGlow 1.2s infinite; }
+
+    /* 2. 預算與營收雙欄紫金玻璃膠囊 */
+    .wallet-bar {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .wallet-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+    .wallet-left strong {
+      font-size: 18px;
+      color: var(--stage-gold);
+      font-weight: 900;
+      text-shadow: 0 0 12px rgba(255, 209, 102, 0.35);
+    }
+    .wallet-right {
+      font-size: 13px;
+      color: var(--text-sub);
+      font-weight: 600;
+      border-left: 1px solid var(--border);
+      padding-left: 14px;
+    }
+    .wallet-right strong { color: var(--emerald); font-weight: 800; }
+
+    /* 3. 應援紫金霓虹行動提示橫幅 */
+    .action-banner {
+      background: linear-gradient(135deg, #6923B8 0%, #9D4EDD 52%, #C93B8B 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 18px;
+      padding: 12px 16px;
+      box-shadow: 0 8px 26px rgba(157, 78, 221, 0.38);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .bell-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .banner-kicker {
+      font-size: 11px;
+      color: var(--stage-gold);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+    .banner-msg {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    /* 4. 場館分區導覽藥丸列 */
+    .zone-tabs-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 0;
+      flex-wrap: wrap;
+    }
+    .zone-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .zone-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s;
+    }
+    .zone-pill:hover { border-color: var(--stage-gold); color: #FFF; }
+    .zone-pill.active {
+      background: linear-gradient(135deg, var(--stage-purple), var(--stage-pink));
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 0 14px rgba(157, 78, 221, 0.5);
+    }
+
+    /* 5. 核心等角立體 (Isometric) 演唱會快閃店實景舞台 */
+    .iso-stage-box {
+      position: relative;
+      width: 100%;
+      height: 410px;
+      background: radial-gradient(circle at 50% 45%, #231842 0%, #120D24 72%, #0B0816 100%);
+      border: 1px solid var(--border-glow);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card), var(--glow-purple);
+    }
+    canvas#isoCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 畫布左上角 M/M/k 排隊指標浮標 */
+    .queue-telemetry-hud {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      background: rgba(14, 11, 26, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(186, 146, 255, 0.35);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      color: var(--text-sub);
+      pointer-events: none;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .queue-telemetry-hud strong { color: var(--stage-gold); }
+
+    /* 6. 主指揮官多指標紫金玻璃大膠囊 */
+    .commander-capsule {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 18px 8px 10px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .commander-capsule { border-radius: 22px; flex-wrap: wrap; padding: 12px; }
+    }
+
+    .commander-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #9D4EDD, #FF4D94);
+      border: 2px solid var(--stage-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(157, 78, 221, 0.5);
+    }
+
+    .stat-meters-row {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 10px;
+    }
+
+    .mini-stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .mini-stat-top {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 15px;
+      font-weight: 900;
+      color: #FFF;
+    }
+    .mini-stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      letter-spacing: 0.02em;
+    }
+    .mini-underline {
+      width: 34px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.12);
+      overflow: hidden;
+    }
+    .mini-underline > i {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.3s;
+    }
+
+    /* 7. 底部工作人員圓形頭像列 */
+    .team-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .member-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.16s;
+    }
+    .member-slot:hover:not(.locked) { transform: translateY(-3px); }
+    .member-slot.locked { cursor: not-allowed; }
+
+    .role-tag {
+      background: rgba(255,255,255,0.08);
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .role-tag.working { background: rgba(56, 228, 174, 0.16); color: var(--emerald); border-color: rgba(56, 228, 174, 0.35); }
+    .role-tag.resting { background: rgba(86, 207, 225, 0.16); color: var(--blue); border-color: rgba(86, 207, 225, 0.35); }
+    .role-tag.stocking { background: rgba(255, 209, 102, 0.18); color: var(--stage-gold); border-color: rgba(255, 209, 102, 0.4); }
+    .role-tag.offduty { background: rgba(148, 163, 184, 0.15); color: #94A3B8; border-color: rgba(148, 163, 184, 0.25); }
+
+    .member-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--card-solid);
+      border: 2px solid var(--border-glow);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+    .member-slot.resting .member-circle { opacity: 0.65; border-style: dashed; border-color: var(--blue); }
+    .member-slot.offduty .member-circle { opacity: 0.42; filter: grayscale(0.8); }
+
+    .member-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .member-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* 主動彈出提醒視窗（突發事件＆庫存補貨＆結算） */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 6, 18, 0.80);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .sheet-backdrop.open { display: flex; }
+
+    /* 正中央高醒目度缺貨緊急彈窗 */
+    .stockout-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 4, 16, 0.84);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+    .stockout-backdrop.open { display: flex; }
+
+    .stockout-card {
+      background: linear-gradient(165deg, #2A1024 0%, #1B112B 100%);
+      border: 2px solid #EF4444;
+      border-radius: 26px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px 22px;
+      color: #FFF;
+      text-align: center;
+      box-shadow: 0 0 60px rgba(239, 68, 68, 0.75), 0 24px 50px rgba(0, 0, 0, 0.85);
+      animation: popAlert 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    .sheet-card {
+      background: #1B1533;
+      border: 1.5px solid var(--border-glow);
+      border-radius: 24px;
+      max-width: 490px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      color: #FFF;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), var(--glow-purple);
+      animation: popAlert 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+    @keyframes popAlert {
+      from { opacity: 0; transform: scale(0.9) translateY(16px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .alert-badge-pulse {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(239, 68, 68, 0.24);
+      border: 1px solid #EF4444;
+      color: #FCA5A5;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      animation: pulseGlow 1.4s infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      50% { box-shadow: 0 0 16px 3px rgba(239, 68, 68, 0.8); }
+    }
+
+    .sheet-option {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: 0.16s;
+      color: #FFF;
+      position: relative;
+      overflow: hidden;
+    }
+    .sheet-option:hover:not(:disabled) {
+      border-color: var(--stage-gold);
+      background: rgba(157, 78, 221, 0.25);
+    }
+
+    .sheet-option.restocking-locked,
+    .sheet-option:disabled {
+      background: rgba(120, 120, 138, 0.16);
+      border-color: rgba(160, 160, 178, 0.35);
+      color: #9A98AD;
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    .restock-progress-wrap {
+      margin-top: 9px;
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .restock-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #FFD166, #38E4AE);
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+
+    .or-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      text-align: left;
+    }
+    .or-cell {
+      background: rgba(14, 11, 26, 0.85);
+      border: 1px solid rgba(157, 78, 221, 0.35);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+
+    /* =========================================================
+       第一次遊玩：遊戲說明彈窗與按鍵導覽聚光燈 (Onboarding & Tour)
+       ========================================================= */
+    .tutorial-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 6, 18, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .tutorial-backdrop.open { display: flex; }
+
+    .tutorial-card {
+      background: #1B1533;
+      border: 1.5px solid var(--stage-gold);
+      border-radius: 24px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px 22px;
+      color: #FFF;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 36px rgba(255, 209, 102, 0.28);
+      animation: popAlert 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    }
+
+    .tut-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+    @media (max-width: 500px) {
+      .tut-grid { grid-template-columns: 1fr; }
+    }
+    .tut-item {
+      background: rgba(14, 11, 26, 0.78);
+      border: 1px solid rgba(186, 146, 255, 0.25);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-sub);
+    }
+    .tut-item strong { color: #FFF; display: block; margin-bottom: 2px; font-size: 13px; }
+
+    .tour-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      display: none;
+      pointer-events: auto;
+    }
+    .tour-overlay.open { display: block; }
+
+    .tour-spotlight {
+      position: fixed;
+      z-index: 111;
+      border-radius: 16px;
+      box-shadow: 0 0 0 9999px rgba(8, 6, 18, 0.76), 0 0 0 3px var(--stage-gold), 0 0 24px rgba(255, 209, 102, 0.75);
+      transition: left 0.22s ease, top 0.22s ease, width 0.22s ease, height 0.22s ease;
+      pointer-events: none;
+    }
+
+    .tour-tooltip {
+      position: fixed;
+      z-index: 120;
+      display: block;
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      width: min(320px, calc(100vw - 24px));
+      background: #1E173B;
+      border: 1.5px solid var(--stage-gold);
+      border-radius: 18px;
+      padding: 14px 16px;
+      color: #FFF;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
+      transition: left 0.22s ease, top 0.22s ease;
+    }
+    .tour-step-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--stage-gold);
+      background: rgba(255, 209, 102, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .tour-title { font-size: 15px; font-weight: 900; margin-bottom: 5px; color: #FFF; }
+    .tour-desc { font-size: 12.5px; color: var(--text-sub); line-height: 1.55; margin-bottom: 12px; }
+    .tour-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- =========================================================
+     第 1 階段：開局前場館櫃檯與員工聘僱配置介面
+     ========================================================= -->
+<div class="setup-screen" id="setupScreen">
+  <div class="setup-badge">🎤 巡演周邊快閃店 · 開店籌備</div>
+  <div>
+    <h1 class="setup-title serif">配置你的快閃店規模與團隊</h1>
+    <p class="setup-desc" style="margin-top:6px;">
+      在正式開門迎接粉絲前，請先決定要啟用幾個結帳櫃檯以及聘僱幾位現場工作人員。系統採用 <strong>多櫃檯最短隊伍優先排隊</strong> 與 <strong>動態排班輪休</strong>，避免結帳大排長龍！
+    </p>
+  </div>
+
+  <!-- 設定櫃檯數量 -->
+  <div class="setup-card">
+    <div class="setup-row-top">
+      <span class="setup-label">🏪 開設結帳櫃檯數量</span>
+      <span class="setup-cost mono">每座設備費 NT$3,000</span>
+    </div>
+    <div class="stepper-box">
+      <button class="step-btn" id="btnCounterMinus" onclick="adjustSetup('counters', -1)">−</button>
+      <div class="step-val mono"><span id="setupCounterVal">3</span> 座櫃檯</div>
+      <button class="step-btn" id="btnCounterPlus" onclick="adjustSetup('counters', 1)">+</button>
+    </div>
+    <div style="font-size:12px; color:var(--text-sub);">可設定 1 ～ 5 座結帳櫃檯，顧客會自動挑選目前排隊人數最短的開放櫃檯。</div>
+  </div>
+
+  <!-- 設定員工數量 -->
+  <div class="setup-card">
+    <div class="setup-row-top">
+      <span class="setup-label">👥 聘僱現場工作人員</span>
+      <span class="setup-cost mono">每位薪資 NT$1,500</span>
+    </div>
+    <div class="stepper-box">
+      <button class="step-btn" id="btnStaffMinus" onclick="adjustSetup('staff', -1)">−</button>
+      <div class="step-val mono"><span id="setupStaffVal">5</span> 位員工</div>
+      <button class="step-btn" id="btnStaffPlus" onclick="adjustSetup('staff', 1)">+</button>
+    </div>
+    <div style="font-size:12px; color:var(--text-sub);" id="setupRosterHint">
+      前 4 名為正職全日班 (09:00–17:30)，第 5 名起為兼職工讀生分早班 (09:00–13:30) 與午晚班 (13:00–17:30)。
+    </div>
+  </div>
+
+  <!-- 預算試算 -->
+  <div class="budget-preview">
+    <div>
+      <div style="font-size:12px; color:var(--text-sub);">起始總資金 NT$50,000 − 開店籌備支出</div>
+      <div style="font-size:14px; font-weight:800; color:#FFF; margin-top:2px;">開店後剩餘營運資金</div>
+    </div>
+    <div class="mono" style="font-size:22px; font-weight:900; color:var(--stage-gold);" id="setupRemainMoney">
+      NT$33,500
+    </div>
+  </div>
+
+  <button class="start-game-btn" onclick="startGame()">正式開店迎接粉絲（09:00 OPEN） →</button>
+</div>
+
+<!-- =========================================================
+     第 2 階段：主遊戲營運畫面
+     ========================================================= -->
+<div class="app-container" id="gameScreen">
+  <!-- 1. 頂部時間與巡演標題列 -->
+  <header class="header-row">
+    <div class="time-cluster">
+      <div class="day-block">
+        <span class="big-num">WORLD TOUR</span>
+      </div>
+      <div class="v-divider"></div>
+      <div class="clock-block">
+        <span class="stage-badge">💜</span>
+        <div>
+          <div class="clock-main mono" id="clockText">09:00</div>
+          <div class="clock-sub" id="clockSubText">CONCERT POP-UP · 正常營業中</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="circle-tool-btn" id="helpBtn" onclick="openTutorialModal(false)" title="遊戲說明與按鍵導覽">❓</button>
+      <button class="circle-tool-btn" id="pauseBtn" onclick="togglePause()" title="暫停 / 繼續模擬">⏸️</button>
+      <button class="circle-tool-btn" id="bgmBtn" title="切換背景旋律">🔇</button>
+      <button class="circle-tool-btn" id="inventoryBtn" onclick="openInventoryModal(false)" title="周邊庫存與補貨">
+        📦
+        <span class="restock-dot" id="restockDot"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. 預算與營收雙欄紫金膠囊 -->
+  <div class="wallet-bar">
+    <div class="wallet-left">
+      <span>💳 營運資金</span>
+      <strong class="mono" id="moneyText">NT$33,500</strong>
+    </div>
+    <div class="wallet-right">
+      周邊總營業額 <strong class="mono" id="revText">NT$0</strong>
+      <span style="margin-left:8px; font-size:11.5px;">(最高 <span class="mono" id="highRevText">NT$0</span>)</span>
+    </div>
+  </div>
+
+  <!-- 3. 紫金霓虹行動提示橫幅 -->
+  <div class="action-banner">
+    <div class="bell-circle">🔦</div>
+    <div>
+      <div class="banner-kicker">POP-UP STORE 現場動態監控</div>
+      <div class="banner-msg" id="bannerMsg">09:00 商店正式開門！粉絲先在前方周邊展示區選購，再到後方櫃檯依最短隊伍優先排隊結帳。</div>
+    </div>
+  </div>
+
+  <!-- 4. 場館分區導覽藥丸列 -->
+  <div class="zone-tabs-row">
+    <div class="zone-pills" id="zonePills">
+      <button class="zone-pill active" onclick="selectZone('all', this)">全店俯瞰</button>
+      <button class="zone-pill" onclick="selectZone('shelf', this)">周邊展示區</button>
+      <button class="zone-pill" onclick="selectZone('counter', this)">結帳櫃檯區</button>
+      <button class="zone-pill" onclick="selectZone('warehouse', this)">滿載後台倉</button>
+      <button class="zone-pill" onclick="selectZone('rest', this)">Staff 休息室</button>
+    </div>
+    <div id="quickActionsBar" style="display:flex; gap:6px;">
+      <button class="zone-pill" style="border-color:var(--emerald); color:var(--emerald);" onclick="hireTempStaff()">+ 招聘臨時工 ($2,500)</button>
+      <button class="zone-pill" style="border-color:var(--stage-gold); color:var(--stage-gold);" onclick="addCounter()">+ 加開櫃檯 ($4,000)</button>
+    </div>
+  </div>
+
+  <!-- 5. 核心等角立體 (Isometric) 演唱會快閃店實景舞台 -->
+  <div class="iso-stage-box">
+    <canvas id="isoCanvas"></canvas>
+    <div class="queue-telemetry-hud mono" id="queueHud">
+      <span>模型: <strong>多櫃檯排隊 (3線)</strong></span>
+      <span>負荷率: <strong>72%</strong></span>
+      <span>均櫃排隊: <strong>0.0</strong> 人 (警戒 &gt;35)</span>
+    </div>
+  </div>
+
+  <!-- 6. 主指揮官多指標紫金玻璃大膠囊 -->
+  <section class="commander-capsule" id="commanderCapsule">
+    <div class="commander-avatar">👑</div>
+
+    <div class="stat-meters-row">
+      <div class="mini-stat-item" title="團隊體力 (100 - 壓力指數)">
+        <div class="mini-stat-top">
+          <span style="color:var(--stage-pink);">⚡</span>
+          <span class="mono" id="stEnergy">100</span>
+        </div>
+        <div class="mini-stat-label">團隊體力</div>
+        <div class="mini-underline"><i id="barEnergy" style="width:100%; background:var(--stage-pink);"></i></div>
+      </div>
+
+      <div class="mini-stat-item" title="系統結帳效率 / 動線順暢度">
+        <div class="mini-stat-top">
+          <span style="color:var(--emerald);">✚</span>
+          <span class="mono" id="stFlow">95</span>
+        </div>
+        <div class="mini-stat-label">動線順暢</div>
+        <div class="mini-underline"><i id="barFlow" style="width:95%; background:var(--emerald);"></i></div>
+      </div>
+
+      <div class="mini-stat-item" title="粉絲滿意度">
+        <div class="mini-stat-top">
+          <span style="color:var(--stage-purple);">💜</span>
+          <span class="mono" id="stSat">90</span>
+        </div>
+        <div class="mini-stat-label">粉絲滿意</div>
+        <div class="mini-underline"><i id="barSat" style="width:90%; background:var(--stage-purple);"></i></div>
+      </div>
+
+      <div class="mini-stat-item" title="架上商品充足率">
+        <div class="mini-stat-top">
+          <span style="color:var(--stage-gold);">🔦</span>
+          <span class="mono" id="stStock">100</span>
+        </div>
+        <div class="mini-stat-label">架上庫存</div>
+        <div class="mini-underline"><i id="barStock" style="width:100%; background:var(--stage-gold);"></i></div>
+      </div>
+
+      <div class="mini-stat-item" title="全場總排隊粉絲人數">
+        <div class="mini-stat-top">
+          <span style="color:var(--blue);">👥</span>
+          <span class="mono" id="stQueue">0</span>
+        </div>
+        <div class="mini-stat-label">排隊人數</div>
+        <div class="mini-underline"><i id="barQueue" style="width:0%; background:var(--blue);"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 底部工作人員圓形頭像列 -->
+  <section class="team-row" id="teamRow"></section>
+</div>
+
+<!-- 主動彈出提醒視窗（突發事件＆庫存補貨＆結算） -->
+<div class="sheet-backdrop" id="modalLayer" onclick="handleBackdropClick(event)">
+  <div class="sheet-card" id="modalContent"></div>
+</div>
+
+<!-- 遊戲正中央高醒目度缺貨緊急彈窗 -->
+<div class="stockout-backdrop" id="stockoutLayer">
+  <div class="stockout-card" id="stockoutContent"></div>
+</div>
+
+<!-- 遊戲說明提示視窗（首次進入顯示，亦可點擊 ❓ 重看） -->
+<div class="tutorial-backdrop" id="tutorialLayer">
+  <div class="tutorial-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span class="setup-badge" style="margin:0;">🎤 新手指揮官上手指南</span>
+      <button class="zone-pill" onclick="closeTutorialModal()">關閉</button>
+    </div>
+    <h3 class="serif" style="font-size:21px; font-weight:900; color:var(--stage-gold); margin-bottom:6px;">
+      歡迎來到世界巡演周邊快閃店！
+    </h3>
+    <p style="font-size:13px; color:var(--text-sub); line-height:1.6;">
+      你的任務是在 <strong>09:00 ～ 17:30</strong> 營業時間內，靈活調度結帳櫃檯、員工輪休與商品補貨，並妥善處理突發事件，創造最高營業額與粉絲滿意度。
+    </p>
+    <div class="tut-grid">
+      <div class="tut-item">
+        <strong>🏪 多櫃檯最短隊伍排隊</strong>
+        粉絲會自動挑選排隊最短的開放櫃檯；平均每櫃超過 <strong>35 人</strong> 會扣減滿意度與增加壓力。
+      </div>
+      <div class="tut-item">
+        <strong>📦 兩階段補貨（需 0.5h）</strong>
+        手燈／T恤單次補 <strong>100 件</strong>、吊飾單次補 <strong>250 件</strong>。歸零缺貨會觸發警報並持續扣滿意度。
+      </div>
+      <div class="tut-item">
+        <strong>💤 員工輪休與排班</strong>
+        點擊底部員工頭像可派往休息室輪休 <strong>15 秒</strong> 恢復體力；工讀生會依早班／午晚班自動上下班。
+      </div>
+      <div class="tut-item">
+        <strong>⚠️ 失敗條件提醒</strong>
+        營運資金 <strong>&lt; 0</strong>、粉絲滿意度 <strong>≤ 0%</strong> 或全體平均壓力達 <strong>100%</strong>，遊戲將提前結束。
+      </div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="zone-pill" style="flex:1; padding:12px; font-weight:800; text-align:center;" onclick="closeTutorialModal()">我知道了，直接開始</button>
+      <button class="start-game-btn" style="flex:1.2; padding:12px; font-size:14px;" onclick="startInteractiveTour()">開始按鍵功能導覽 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- 互動式按鍵功能導覽（聚光燈遮罩） -->
+<div class="tour-overlay" id="tourOverlay">
+  <div class="tour-spotlight" id="tourSpotlight"></div>
+  <div class="tour-tooltip" id="tourTooltip">
+    <div class="tour-step-badge" id="tourStepBadge">步驟 1 / 6</div>
+    <div class="tour-title" id="tourTitle">按鍵功能</div>
+    <div class="tour-desc" id="tourDesc">說明文字</div>
+    <div class="tour-actions">
+      <button class="zone-pill" onclick="endInteractiveTour()">跳過導覽</button>
+      <div style="display:flex; gap:6px;">
+        <button class="zone-pill" id="tourPrevBtn" onclick="moveTourStep(-1)">上一步</button>
+        <button class="zone-pill active" id="tourNextBtn" onclick="moveTourStep(1)">下一步</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // =========================================================
+  // 1. 巡演舞台背景旋律合成器 (Web Audio API)
+  // =========================================================
+  class StageBGM {
+    constructor() {
+      this.ctx = null;
+      this.on = false;
+      this.timer = null;
+      this.idx = 0;
+      this.notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46,
+                    493.88, 587.33, 783.99, 587.33, 523.25, 659.25, 783.99, 1046.50];
+    }
+    init() {
+      if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+    }
+    toggle() {
+      this.init();
+      if (this.on) {
+        this.on = false;
+        clearTimeout(this.timer);
+        return false;
+      }
+      this.on = true;
+      this.playLoop();
+      return true;
+    }
+    playLoop() {
+      if (!this.on) return;
+      const now = this.ctx.currentTime;
+      const freq = this.notes[this.idx % this.notes.length];
+      this.tone(freq, 'sine', 0.032, 0.5, now);
+      if (this.idx % 4 === 0) {
+        this.tone(freq * 0.25, 'triangle', 0.03, 1.3, now);
+      }
+      this.idx++;
+      this.timer = setTimeout(() => this.playLoop(), 420);
+    }
+    tone(f, type, v, d, t) {
+      if (!this.ctx) return;
+      const o = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.exponentialRampToValueAtTime(v, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g);
+      g.connect(this.ctx.destination);
+      o.start(t);
+      o.stop(t + d);
+    }
+    click() {
+      this.init();
+      this.tone(660, 'sine', 0.05, 0.09, this.ctx.currentTime);
+    }
+    alertChime() {
+      this.init();
+      const t = this.ctx.currentTime;
+      this.tone(783.99, 'triangle', 0.07, 0.14, t);
+      this.tone(1046.50, 'triangle', 0.08, 0.22, t + 0.11);
+    }
+    cashChime() {
+      this.init();
+      const t = this.ctx.currentTime;
+      this.tone(587.33, 'sine', 0.05, 0.14, t);
+      this.tone(880.00, 'sine', 0.06, 0.26, t + 0.08);
+    }
+  }
+  const bgm = new StageBGM();
+
+  // =========================================================
+  // 2. 開局前配置邏輯（維持原始 $50,000 資金、櫃檯 $3,000、員工 $1,500）
+  // =========================================================
+  const setupConfig = {
+    initialBudget: 50000,
+    counters: 3,
+    staff: 5,
+    counterCost: 3000,
+    staffCost: 1500
+  };
+
+  function adjustSetup(type, delta) {
+    bgm.click();
+    if (type === 'counters') {
+      const next = setupConfig.counters + delta;
+      if (next >= 1 && next <= 5) {
+        const spent = next * setupConfig.counterCost + setupConfig.staff * setupConfig.staffCost;
+        if (spent <= setupConfig.initialBudget) setupConfig.counters = next;
+      }
+    } else if (type === 'staff') {
+      const next = setupConfig.staff + delta;
+      if (next >= 1 && next <= 10) {
+        const spent = setupConfig.counters * setupConfig.counterCost + next * setupConfig.staffCost;
+        if (spent <= setupConfig.initialBudget) setupConfig.staff = next;
+      }
+    }
+  
+    updateSetupUI();
+  }
+
+  function updateSetupUI() {
+    document.getElementById('setupCounterVal').textContent = setupConfig.counters;
+    document.getElementById('setupStaffVal').textContent = setupConfig.staff;
+    document.getElementById('btnCounterMinus').disabled = setupConfig.counters <= 1;
+    document.getElementById('btnCounterPlus').disabled = setupConfig.counters >= 5;
+    document.getElementById('btnStaffMinus').disabled = setupConfig.staff <= 1;
+    document.getElementById('btnStaffPlus').disabled = setupConfig.staff >= 10;
+
+    const spent = setupConfig.counters * setupConfig.counterCost + setupConfig.staff * setupConfig.staffCost;
+    const remain = setupConfig.initialBudget - spent;
+    document.getElementById('setupRemainMoney').textContent = `NT$${remain.toLocaleString()}`;
+
+    const fullCount = Math.min(4, setupConfig.staff);
+    const ptCount = Math.max(0, setupConfig.staff - 4);
+    const earlyPt = Math.ceil(ptCount / 2);
+    const latePt = Math.floor(ptCount / 2);
+    document.getElementById('setupRosterHint').textContent =
+      `目前編制：正職全日 ${fullCount} 名 (09:00–17:30) ｜ 工讀早班 ${earlyPt} 名 (09:00–13:30) ｜ 工讀午晚班 ${latePt} 名 (13:00–17:30)`;
+  }
+
+  // =========================================================
+  // 3. 遊戲核心狀態（保留原始商品、原始10事件與工管排隊論參數）
+  // =========================================================
+  const staffTemplates = [
+    { name: '小夏店長', emoji: '🧑🏻‍💼', shirt: '#9D4EDD' },
+    { name: '阿凱店員', emoji: '🧑🏻‍💼', shirt: '#7B2CBF' },
+    { name: '林琳店員', emoji: '🧑🏻‍💼', shirt: '#FF4D94' },
+    { name: '大宇倉管', emoji: '🧑🏻‍💼', shirt: '#FFD166' },
+    { name: '柏宇工讀', emoji: '🧑🏻‍💼', shirt: '#56CFE1' },
+    { name: '芸芸工讀', emoji: '🧑🏻‍💼', shirt: '#38E4AE' },
+    { name: '承翰店員', emoji: '🧑🏻‍💼', shirt: '#F472B6' },
+    { name: '語彤工讀', emoji: '🧑🏻‍💼', shirt: '#60A5FA' },
+    { name: '冠廷店員', emoji: '🧑🏻‍💼', shirt: '#A78BFA' },
+    { name: '若琳工讀', emoji: '🧑🏻‍💼', shirt: '#34D399' }
+  ];
+
+  const state = {
+    started: false,
+    paused: false,
+    ended: false,
+    currentTime: 540, // 540 = 09:00, 1050 = 17:30 (每15秒現實時間 = 30分鐘遊戲時間)
+    money: 33500,
+    revenue: 0,
+    highScore: parseInt(localStorage.getItem('concert_merch_highscore') || '0', 10),
+    satisfaction: 90,
+    trafficModifier: 1.0,
+    efficiencyMultiplier: 1.0,
+    checkoutDelayMultiplier: 1.0,
+    queueRateMultiplier: 1.0,
+    isOvertime: false,
+    crowdPenaltyTimer: 0,
+    stockoutCooldown: 0,
+    stockoutActiveKey: null,
+
+    focusedZone: 'all',
+    modalOpen: false,
+    modalMode: null,
+    triggeredEvents: {},
+
+    // 多櫃檯與二維動態排隊陣列
+    counters: [],
+    queues: [],
+    nextCustId: 1,
+    staff: [],
+
+    // 原始三項周邊商品 (完全保留原初版數值)
+    goods: [
+      { key: 'lightstick', name: '手燈', icon: '🔦', front: 100, back: 300, maxFront: 100, price: 1500, restocking: false, restockPct: 0, workerName: '', restockMode: '' },
+      { key: 'tshirt',     name: 'T恤',  icon: '👕', front: 200, back: 400, maxFront: 200, price: 2000, restocking: false, restockPct: 0, workerName: '', restockMode: '' },
+      { key: 'charm',      name: '吊飾', icon: '🎀', front: 1500, back: 1500, maxFront: 1500, price: 750, restocking: false, restockPct: 0, workerName: '', restockMode: '' }
+    ],
+
+    // 工管與排程統計數據
+    orStats: {
+      lambdaPerHour: 180,
+      muPerHour: 240,
+      rho: 0.75,
+      samples: 0,
+      sumLambda: 0,
+      sumMu: 0,
+      sumRho: 0,
+      totalServed: 0,
+      totalWaitMin: 0,
+      jockeyingCount: 0,
+      stockoutSec: 0
+    },
+
+    browsingFans: [],
+    jockeyingAnims: [],
+    floatingTexts: []
+  };
+
+  function getCounterCoords(idx) {
+    const count = Math.max(1, state.counters.length);
+    const span = 0.30;
+    const step = count === 1 ? 0 : span / (count - 1);
+    return {
+      u: 0.49,
+      v: count === 1 ? 0.26 : (0.12 + idx * step)
+    };
+  }
+
+  function startGame() {
+    bgm.cashChime();
+    const spent = setupConfig.counters * setupConfig.counterCost + setupConfig.staff * setupConfig.staffCost;
+    state.money = setupConfig.initialBudget - spent;
+    state.revenue = 0;
+    state.satisfaction = 90;
+    state.currentTime = 540;
+    state.trafficModifier = 1.0;
+    state.efficiencyMultiplier = 1.0;
+    state.checkoutDelayMultiplier = 1.0;
+    state.queueRateMultiplier = 1.0;
+    state.isOvertime = false;
+    state.crowdPenaltyTimer = 0;
+    state.stockoutCooldown = 0;
+    state.stockoutActiveKey = null;
+    state.triggeredEvents = {};
+    state.ended = false;
+    state.paused = false;
+    state.modalOpen = false;
+    state.modalMode = null;
+
+    state.goods = [
+      { key: 'lightstick', name: '手燈', icon: '🔦', front: 100, back: 300, maxFront: 100, price: 1500, restocking: false, restockPct: 0, workerName: '', restockMode: '' },
+      { key: 'tshirt',     name: 'T恤',  icon: '👕', front: 200, back: 400, maxFront: 200, price: 2000, restocking: false, restockPct: 0, workerName: '', restockMode: '' },
+      { key: 'charm',      name: '吊飾', icon: '🎀', front: 1500, back: 1500, maxFront: 1500, price: 750, restocking: false, restockPct: 0, workerName: '', restockMode: '' }
+    ];
+
+    state.orStats = {
+      lambdaPerHour: 180, muPerHour: 240, rho: 0.75,
+      samples: 0, sumLambda: 0, sumMu: 0, sumRho: 0,
+      totalServed: 0, totalWaitMin: 0, jockeyingCount: 0, stockoutSec: 0
+    };
+
+    state.counters = [];
+    state.queues = [];
+    for (let i = 1; i <= setupConfig.counters; i++) {
+      state.counters.push({ id: i, status: 'CLOSED', staffId: null });
+      state.queues.push([]);
+    }
+
+    state.staff = [];
+    for (let i = 1; i <= setupConfig.staff; i++) {
+      const tpl = staffTemplates[(i - 1) % staffTemplates.length];
+      let shiftType = 'full';
+      let shiftText = '正職 09:00-17:30';
+      let startMin = 540;
+      let endMin = 1050;
+      let initStatus = 'GUIDE';
+
+      if (i >= 5) {
+        if ((i - 5) % 2 === 0) {
+          shiftType = 'early_pt';
+          shiftText = '工讀早 09:00-13:30';
+          startMin = 540;
+          endMin = 810;
+        } else {
+          shiftType = 'late_pt';
+          shiftText = '工讀晚 13:00-17:30';
+          startMin = 780;
+          endMin = 1050;
+          initStatus = 'OFF_DUTY';
+        }
+      }
+
+      state.staff.push({
+        id: i,
+        name: tpl.name,
+        emoji: tpl.emoji,
+        shirt: tpl.shirt,
+        shiftType,
+        shiftText,
+        startMin,
+        endMin,
+        status: initStatus,
+        fatigue: 0,
+        restRemainSec: 0,
+        assignedCounterId: null,
+        returnCounterId: null,
+        isoX: 0.72 + (i % 2) * 0.06,
+        isoY: 0.28
+      });
+    }
+
+    rebalanceStaffToCounters();
+    initInitialFans();
+
+    document.getElementById('setupScreen').classList.add('hidden');
+    document.getElementById('gameScreen').classList.add('active');
+    state.started = true;
+
+    resizeCanvas();
+    renderUI();
+    requestAnimationFrame(renderIsoScene);
+  }
+
+  function formatGameTime(mins) {
+    const h = Math.floor(mins / 60);
+    const m = Math.floor(mins % 60);
+    return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+  }
+
+  function togglePause() {
+    bgm.click();
+    state.paused = !state.paused;
+    document.getElementById('pauseBtn').textContent = state.paused ? '▶️' : '⏸️';
+    document.getElementById('clockSubText').textContent = state.paused
+      ? 'CONCERT POP-UP · 模擬已暫停'
+      : (state.currentTime >= 960 ? 'CONCERT POP-UP · 散場前尖峰潮' : 'CONCERT POP-UP · 正常營業中');
+  }
+
+  // =========================================================
+  // 4. 多櫃檯排隊論、人力自動派駐與換隊轉移演算法
+  // =========================================================
+  function rebalanceStaffToCounters() {
+    state.counters.forEach((c, idx) => {
+      const worker = state.staff.find(s => s.id === c.staffId && s.status === 'WORKING' && s.assignedCounterId === c.id);
+      if (!worker) {
+        c.status = 'CLOSED';
+        c.staffId = null;
+      } else {
+        const pos = getCounterCoords(idx);
+        worker.isoX = pos.u + 0.05;
+        worker.isoY = pos.v;
+      }
+    });
+
+    state.counters.forEach((c, idx) => {
+      if (c.status === 'CLOSED') {
+        const idleStaff = state.staff.find(s => s.status === 'GUIDE');
+        if (idleStaff) {
+          idleStaff.status = 'WORKING';
+          idleStaff.assignedCounterId = c.id;
+          c.status = 'OPEN';
+          c.staffId = idleStaff.id;
+          const pos = getCounterCoords(idx);
+          idleStaff.isoX = pos.u + 0.05;
+          idleStaff.isoY = pos.v;
+        }
+      }
+    });
+  }
+
+  function jockeyQueueFromClosedCounter(closedIdx) {
+    const stranded = state.queues[closedIdx].splice(0);
+    if (stranded.length === 0) return;
+
+    const openIndices = [];
+    state.counters.forEach((c, idx) => {
+      if (idx !== closedIdx && c.status === 'OPEN') openIndices.push(idx);
+    });
+
+    if (openIndices.length === 0) {
+      state.queues[closedIdx].push(...stranded);
+      return;
+    }
+
+    stranded.forEach((fan, i) => {
+      let bestIdx = openIndices[0];
+      let minLen = state.queues[bestIdx].length;
+      openIndices.forEach(idx => {
+        if (state.queues[idx].length < minLen) {
+          minLen = state.queues[idx].length;
+          bestIdx = idx;
+        }
+      });
+      state.queues[bestIdx].push(fan);
+      state.orStats.jockeyingCount++;
+
+      if (i < 8) {
+        state.jockeyingAnims.push({
+          fromIdx: closedIdx,
+          toIdx: bestIdx,
+          progress: 0,
+          color: fan.color
+        });
+      }
+    });
+
+    document.getElementById('bannerMsg').textContent =
+      `⇄ 第 ${closedIdx + 1} 號櫃檯暫時關閉，原排隊 ${stranded.length} 位粉絲已依換隊轉移演算法平均分配至其他櫃檯！`;
+  }
+
+  function enqueueCustomerSQF() {
+    const openIndices = [];
+    state.counters.forEach((c, idx) => {
+      if (c.status === 'OPEN') openIndices.push(idx);
+    });
+
+    let targetIdx = 0;
+    if (openIndices.length > 0) {
+      let minLen = Infinity;
+      openIndices.forEach(idx => {
+        if (state.queues[idx].length < minLen) {
+          minLen = state.queues[idx].length;
+          targetIdx = idx;
+        }
+      });
+    }
+
+    const fanColors = ['#9D4EDD', '#C77DFF', '#FF4D94', '#7209B7', '#56CFE1', '#B5179E'];
+    state.queues[targetIdx].push({
+      id: state.nextCustId++,
+      waitMin: 0,
+      color: fanColors[Math.floor(Math.random() * fanColors.length)]
+    });
+  }
+
+  function samplePoisson(lambda) {
+    if (lambda <= 0) return 0;
+    const L = Math.exp(-lambda);
+    let k = 0, p = 1;
+    do {
+      k++;
+      p *= Math.random();
+    } while (p > L);
+    return k - 1;
+  }
+
+  // =========================================================
+  // 5. 等角立體 (Isometric 2.5D) 實景舞台繪圖引擎
+  // =========================================================
+  const canvas = document.getElementById('isoCanvas');
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0;
+
+  function resizeCanvas() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    W = rect.width;
+    H = rect.height;
+    if (W === 0 || H === 0) return;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resizeCanvas);
+
+  function toIso(u, v, z = 0) {
+    const originX = W * 0.48;
+    const originY = 56;
+    const tileW = Math.min(W * 0.44, 320);
+    const tileH = tileW * 0.50;
+    const sx = originX + (u - v) * tileW;
+    const sy = originY + (u + v) * tileH - z;
+    return { x: sx, y: sy };
+  }
+
+  function drawIsoBox(u1, v1, u2, v2, height, topColor, leftColor, rightColor, strokeColor = 'rgba(212, 165, 255, 0.35)') {
+    const p00 = toIso(u1, v1, 0);
+    const p10 = toIso(u2, v1, 0);
+    const p11 = toIso(u2, v2, 0);
+    const p01 = toIso(u1, v2, 0);
+
+    const t00 = toIso(u1, v1, height);
+    const t10 = toIso(u2, v1, height);
+    const t11 = toIso(u2, v2, height);
+    const t01 = toIso(u1, v2, height);
+
+    ctx.beginPath();
+    ctx.moveTo(p01.x, p01.y);
+    ctx.lineTo(p11.x, p11.y);
+    ctx.lineTo(t11.x, t11.y);
+    ctx.lineTo(t01.x, t01.y);
+    ctx.closePath();
+    ctx.fillStyle = leftColor;
+    ctx.fill();
+    if (strokeColor) { ctx.strokeStyle = strokeColor; ctx.lineWidth = 1; ctx.stroke(); }
+
+    ctx.beginPath();
+    ctx.moveTo(p10.x, p10.y);
+    ctx.lineTo(p11.x, p11.y);
+    ctx.lineTo(t11.x, t11.y);
+    ctx.lineTo(t10.x, t10.y);
+    ctx.closePath();
+    ctx.fillStyle = rightColor;
+    ctx.fill();
+    if (strokeColor) { ctx.strokeStyle = strokeColor; ctx.lineWidth = 1; ctx.stroke(); }
+
+    ctx.beginPath();
+    ctx.moveTo(t00.x, t00.y);
+    ctx.lineTo(t10.x, t10.y);
+    ctx.lineTo(t11.x, t11.y);
+    ctx.lineTo(t01.x, t01.y);
+    ctx.closePath();
+    ctx.fillStyle = topColor;
+    ctx.fill();
+    if (strokeColor) { ctx.strokeStyle = strokeColor; ctx.lineWidth = 1; ctx.stroke(); }
+  }
+
+  function drawHotspot(u, v, color = 'rgba(255, 209, 102, 0.9)', phase = 0) {
+    const p = toIso(u, v, 3);
+    const r = 11 + Math.sin(Date.now() * 0.005 + phase) * 3;
+    const g = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r);
+    g.addColorStop(0, color);
+    g.addColorStop(0.5, 'rgba(157, 78, 221, 0.35)');
+    g.addColorStop(1, 'rgba(157, 78, 221, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawRealFanStoreDecor() {
+    drawIsoBox(0.08, 0.56, 0.14, 0.88, 34, '#FF4D94', '#9D4EDD', '#5A189A', '#FFD166');
+    const photoP = toIso(0.11, 0.72, 20);
+    ctx.font = '14px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('📸', photoP.x, photoP.y);
+    ctx.textAlign = 'left';
+
+    drawIsoBox(0.24, 0.54, 0.44, 0.65, 13, '#4A2C7A', '#311B54', '#241340', '#FFD166');
+    const decoIcons = ['🧸', '🎀', '🃏', '💜'];
+    decoIcons.forEach((ic, idx) => {
+      const dp = toIso(0.27 + idx * 0.048, 0.595, 17);
+      ctx.font = '11.5px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(ic, dp.x, dp.y);
+      ctx.textAlign = 'left';
+    });
+
+    const lsEmpty = state.goods[0].front === 0;
+    drawIsoBox(0.18, 0.78, 0.36, 0.88, 22, '#3B2366', '#28164A', '#1E1038', lsEmpty ? '#EF4444' : '#B57EDC');
+    for (let i = 0; i < 3; i++) {
+      const bp = toIso(0.21 + i * 0.055, 0.83, 27);
+      ctx.fillStyle = '#222';
+      ctx.fillRect(bp.x - 1.5, bp.y, 3, 5);
+      ctx.beginPath();
+      ctx.arc(bp.x, bp.y - 2, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = lsEmpty ? '#EF4444' : '#FFFFFF';
+      ctx.shadowColor = lsEmpty ? '#EF4444' : '#D084FF';
+      ctx.shadowBlur = 10;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
+    const tsEmpty = state.goods[1].front === 0;
+    drawIsoBox(0.41, 0.78, 0.58, 0.88, 22, '#3B2366', '#28164A', '#1E1038', tsEmpty ? '#EF4444' : '#B57EDC');
+    const shirtColors = ['#9D4EDD', '#FF4D94', '#FFD166'];
+    for (let i = 0; i < 3; i++) {
+      const sp = toIso(0.44 + i * 0.055, 0.83, 25);
+      ctx.fillStyle = tsEmpty ? '#EF4444' : shirtColors[i];
+      ctx.beginPath();
+      ctx.roundRect(sp.x - 5, sp.y - 5, 10, 8, 2);
+      ctx.fill();
+    }
+
+    const arrowP = toIso(0.24, 0.49, 2);
+    ctx.fillStyle = 'rgba(255, 209, 102, 0.78)';
+    ctx.font = 'bold 11.5px "Noto Sans TC", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('🛍️ 逛完往後方結帳 ➔', arrowP.x, arrowP.y);
+    ctx.textAlign = 'left';
+
+    const signP = toIso(0.35, 0.06, 38);
+    ctx.save();
+    ctx.translate(signP.x, signP.y);
+    ctx.rotate(Math.atan(0.50));
+    ctx.fillStyle = 'rgba(20, 10, 38, 0.92)';
+    ctx.strokeStyle = '#FFD166';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(-52, -11, 104, 20, 6);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#FFD166';
+    ctx.font = 'bold 9.5px "Cinzel", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('★ TOUR POP-UP ★', 0, 3);
+    ctx.restore();
+  }
+
+  function drawPackedWarehouse() {
+    drawIsoBox(0.65, 0.09, 0.77, 0.16, 34, '#3F3766', '#2B2547', '#1E1933', '#9D4EDD');
+    drawIsoBox(0.79, 0.09, 0.91, 0.16, 34, '#3F3766', '#2B2547', '#1E1933', '#9D4EDD');
+    [10, 22].forEach(zLvl => {
+      for (let i = 0; i < 4; i++) {
+        const bx = toIso(0.67 + i * 0.06, 0.125, zLvl);
+        ctx.fillStyle = i % 2 === 0 ? '#D4A373' : '#9D4EDD';
+        ctx.fillRect(bx.x - 5, bx.y - 4, 10, 6);
+      }
+    });
+
+    drawIsoBox(0.81, 0.20, 0.91, 0.30, 13, '#C68B59', '#9C6644', '#7F5539', '#FFD166');
+    drawIsoBox(0.82, 0.21, 0.90, 0.29, 23, '#DDB892', '#B08968', '#9C6644', '#FFD166');
+
+    drawIsoBox(0.66, 0.22, 0.75, 0.31, 11, '#7B2CBF', '#5A189A', '#3C096C', '#FFD166');
+    drawIsoBox(0.76, 0.33, 0.87, 0.41, 10, '#C68B59', '#9C6644', '#7F5539', '#FFD166');
+
+    const cartP = toIso(0.66, 0.35, 0);
+    drawIsoBox(0.65, 0.34, 0.72, 0.41, 7, '#56CFE1', '#3A86FF', '#274C77', '#FFF');
+    ctx.strokeStyle = '#E0E1DD';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cartP.x - 4, cartP.y - 6);
+    ctx.lineTo(cartP.x - 4, cartP.y - 18);
+    ctx.stroke();
+  }
+
+  function drawStanchions() {
+    state.counters.forEach((c, idx) => {
+      if (c.status !== 'OPEN') return;
+      const { u: cu, v: cv } = getCounterCoords(idx);
+      const pStart = toIso(cu - 0.06, cv - 0.032, 0);
+      const pEnd = toIso(cu - 0.34, cv - 0.032, 0);
+
+      ctx.strokeStyle = 'rgba(255, 77, 148, 0.72)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(pStart.x, pStart.y - 7);
+      ctx.lineTo(pEnd.x, pEnd.y - 7);
+      ctx.stroke();
+
+      [pStart, pEnd].forEach(pt => {
+        ctx.fillStyle = '#FFD166';
+        ctx.fillRect(pt.x - 1.5, pt.y - 10, 3, 10);
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y - 11, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    });
+  }
+
+  function drawLocationPin(u, v, text) {
+    const p = toIso(u, v, 48);
+    const bob = Math.sin(Date.now() * 0.005) * 3;
+    const ground = toIso(u, v, 4);
+
+    ctx.strokeStyle = '#FFD166';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(ground.x, ground.y);
+    ctx.lineTo(p.x, p.y + bob);
+    ctx.stroke();
+
+    ctx.fillStyle = '#FFD166';
+    ctx.beginPath();
+    ctx.arc(ground.x, ground.y, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    const w = text.length * 13 + 26;
+    const h = 26;
+    const grad = ctx.createLinearGradient(p.x - w / 2, p.y - h, p.x + w / 2, p.y);
+    grad.addColorStop(0, '#9D4EDD');
+    grad.addColorStop(1, '#FF4D94');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.roundRect(p.x - w / 2, p.y - h + bob, w, h, 99);
+    ctx.fill();
+    ctx.strokeStyle = '#FFD166';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 11.5px "Noto Sans TC"';
+    ctx.textAlign = 'center';
+    ctx.fillText(text, p.x, p.y - 8 + bob);
+    ctx.textAlign = 'left';
+  }
+
+  function drawIsoPerson(u, v, shirtColor, name = '', bubble = '', isStaff = false, hasLightstick = false) {
+    const p = toIso(u, v, 0);
+    const walkBob = Math.abs(Math.sin(Date.now() * 0.009 + u * 20)) * 2;
+
+    ctx.fillStyle = isStaff ? 'rgba(255, 209, 102, 0.22)' : 'rgba(157, 78, 221, 0.25)';
+    ctx.beginPath();
+    ctx.ellipse(p.x, p.y + 2, 7.5, 3.8, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = shirtColor;
+    ctx.beginPath();
+    ctx.roundRect(p.x - 5.5, p.y - 14 - walkBob, 11, 14, 4);
+    ctx.fill();
+    ctx.strokeStyle = '#18122B';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.fillStyle = '#FDE4D2';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y - 20 - walkBob, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = isStaff ? '#FFD166' : '#2D2342';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y - 21 - walkBob, 6, Math.PI, Math.PI * 2);
+    ctx.fill();
+
+    if (hasLightstick) {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.shadowColor = '#E0AAFF';
+      ctx.shadowBlur = 6;
+      ctx.beginPath();
+      ctx.arc(p.x + 7, p.y - 13 - walkBob, 2.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
+    if (bubble) {
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(bubble, p.x, p.y - 30 - walkBob);
+      ctx.textAlign = 'left';
+    }
+
+    if (name) {
+      ctx.fillStyle = 'rgba(20, 15, 40, 0.90)';
+      ctx.strokeStyle = 'rgba(255, 209, 102, 0.6)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(p.x - 22, p.y + 4, 44, 14, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#FFD166';
+      ctx.font = 'bold 8.5px "Noto Sans TC"';
+      ctx.textAlign = 'center';
+      ctx.fillText(name, p.x, p.y + 13.5);
+      ctx.textAlign = 'left';
+    }
+  }
+
+  function renderIsoScene() {
+    if (!state.started) return;
+    if (W === 0 || H === 0) resizeCanvas();
+    ctx.clearRect(0, 0, W, H);
+
+    // 基底厚板
+    drawIsoBox(0.05, 0.05, 0.95, 0.95, 10, '#1C1536', '#130E26', '#0D091C', '#9D4EDD');
+
+    // 【後場】結帳櫃檯與排隊隊伍地板（整體在展示區整體的後面：v 0.08 ~ 0.45）
+    drawIsoBox(0.08, 0.08, 0.61, 0.45, 2, '#221842', '#1A1133', '#130C26', 'rgba(255,77,148,0.28)');
+    // 【前場】周邊展示＆選購區地板（整體在前面：v 0.47 ~ 0.92）
+    drawIsoBox(0.08, 0.47, 0.61, 0.92, 2, '#281C4F', '#1E153D', '#170F30', 'rgba(186,146,255,0.28)');
+    // 【右後】滿載後台倉庫地板
+    drawIsoBox(0.64, 0.08, 0.92, 0.44, 2, '#1E1B38', '#17142C', '#120F24', 'rgba(186,146,255,0.2)');
+    // 【右前】Staff 休息室地板
+    drawIsoBox(0.64, 0.46, 0.92, 0.92, 2, '#36204D', '#29173B', '#1F102E', 'rgba(255,209,102,0.25)');
+
+    // 外牆與隔間牆
+    drawIsoBox(0.05, 0.05, 0.95, 0.07, 46, '#3A2766', '#271947', '#1D1236', '#9D4EDD');
+    drawIsoBox(0.05, 0.05, 0.07, 0.95, 46, '#3A2766', '#221540', '#180E2E', '#9D4EDD');
+    drawIsoBox(0.62, 0.08, 0.64, 0.85, 24, '#322059', '#231640', '#1B1033', '#7B2CBF');
+
+    // 1. 後場：結帳櫃檯與各自獨立排隊隊伍
+    drawStanchions();
+    state.counters.forEach((c, idx) => {
+      const { u: cu, v: cv } = getCounterCoords(idx);
+      const isOpen = c.status === 'OPEN';
+      drawIsoBox(
+        cu - 0.03, cv - 0.03, cu + 0.03, cv + 0.03,
+        15,
+        isOpen ? '#9D4EDD' : '#450A0A',
+        isOpen ? '#7B2CBF' : '#310808',
+        isOpen ? '#5A189A' : '#240505',
+        isOpen ? '#FFD166' : '#EF4444'
+      );
+      if (isOpen) drawHotspot(cu - 0.05, cv, 'rgba(255, 209, 102, 0.9)', idx);
+
+      const queue = state.queues[idx] || [];
+      const visibleCount = Math.min(queue.length, 6);
+      for (let p = 0; p < visibleCount; p++) {
+        const fan = queue[p];
+        const fu = Math.max(0.11, cu - 0.06 - p * 0.064);
+        const mood = p === 0 ? '💳' : (queue.length > 35 || fan.waitMin > 15 ? '😤' : '😍');
+        drawIsoPerson(fu, cv, fan.color, '', mood, false, true);
+      }
+      if (queue.length > 6) {
+        const tailP = toIso(0.11, cv, 28);
+        ctx.fillStyle = queue.length > 35 ? '#EF4444' : '#9D4EDD';
+        ctx.beginPath();
+        ctx.roundRect(tailP.x - 16, tailP.y - 8, 32, 15, 6);
+        ctx.fill();
+        ctx.fillStyle = '#FFF';
+        ctx.font = 'bold 9px "JetBrains Mono"';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${queue.length}人`, tailP.x, tailP.y + 3);
+        ctx.textAlign = 'left';
+      }
+    });
+
+    // 換隊轉移動畫
+    for (let i = state.jockeyingAnims.length - 1; i >= 0; i--) {
+      const ja = state.jockeyingAnims[i];
+      ja.progress += 0.03;
+      const fromC = getCounterCoords(ja.fromIdx);
+      const toC = getCounterCoords(ja.toIdx);
+      const curU = fromC.u - 0.14 - Math.sin(ja.progress * Math.PI) * 0.08;
+      const curV = fromC.v + (toC.v - fromC.v) * ja.progress;
+      drawIsoPerson(curU, curV, ja.color, '', '⇄', false, true);
+      if (ja.progress >= 1) state.jockeyingAnims.splice(i, 1);
+    }
+
+    // 2. 右後滿載後台倉庫
+    drawPackedWarehouse();
+
+    // 3. 工作人員小人
+    let restingIdx = 0;
+    let guideIdx = 0;
+    state.staff.forEach((s) => {
+      if (s.status === 'OFF_DUTY') return;
+      let u = s.isoX, v = s.isoY, bubble = '';
+      if (s.status === 'RESTING') {
+        u = 0.74 + restingIdx * 0.06;
+        v = 0.66;
+        bubble = '💤';
+        restingIdx++;
+      } else if (s.status === 'RESTOCKING') {
+        const osc = Math.sin(Date.now() * 0.005 + s.id) * 0.05;
+        u = 0.73 + osc;
+        v = 0.28;
+        bubble = '📦';
+      } else if (s.status === 'GUIDE') {
+        u = 0.42 + Math.sin(Date.now() * 0.002 + guideIdx) * 0.06;
+        v = 0.46 + guideIdx * 0.04;
+        guideIdx++;
+      } else if (s.fatigue >= 65) {
+        bubble = '💦';
+      }
+      drawIsoPerson(u, v, s.shirt, s.name, bubble, true, false);
+    });
+
+    // 4. 前場：整體周邊展示區
+    drawRealFanStoreDecor();
+
+    state.browsingFans.forEach((bf, i) => {
+      const sway = Math.sin(Date.now() * 0.002 + i * 2) * 0.025;
+      drawIsoPerson(bf.u + sway, bf.v, bf.color, '', '🛍️', false, false);
+    });
+
+    // 5. 右前 Staff 休息室沙發
+    drawIsoBox(0.72, 0.72, 0.88, 0.82, 11, '#FF4D94', '#C93B8B', '#9B2869', '#FFD166');
+    drawIsoBox(0.74, 0.58, 0.84, 0.66, 7, '#2A1D4D', '#1E1438', '#150D29', '#B57EDC');
+
+    // 6. 結帳入帳金色飄字特效
+    state.floatingTexts.forEach((ft) => {
+      ft.y -= 0.7;
+      ft.alpha -= 0.015;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, ft.alpha);
+      ctx.fillStyle = '#FFD166';
+      ctx.font = 'bold 13px "JetBrains Mono"';
+      ctx.textAlign = 'center';
+      ctx.fillText(ft.text, ft.x, ft.y);
+      ctx.restore();
+    });
+    state.floatingTexts = state.floatingTexts.filter(ft => ft.alpha > 0);
+
+    // 7. 分區導覽圖釘
+    if (state.focusedZone !== 'all') {
+      const pinMap = {
+        shelf: { u: 0.34, v: 0.68, label: '前場周邊展示區' },
+        counter: { u: 0.36, v: 0.26, label: '後方結帳櫃檯＆排隊區' },
+        warehouse: { u: 0.78, v: 0.24, label: '滿載後台周邊倉庫' },
+        rest: { u: 0.78, v: 0.68, label: 'Staff 休息室' }
+      };
+      const pin = pinMap[state.focusedZone];
+      if (pin) drawLocationPin(pin.u, pin.v, pin.label);
+    }
+
+    requestAnimationFrame(renderIsoScene);
+  }
+
+  // =========================================================
+  // 6. UI 渲染與互動邏輯
+  // =========================================================
+  function getOpenCounterCount() {
+    return state.counters.filter(c => c.status === 'OPEN').length;
+  }
+
+  function getTotalQueueCount() {
+    return state.queues.reduce((sum, q) => sum + q.length, 0);
+  }
+
+  function getAvgQueuePerOpenCounter() {
+    const openCnt = getOpenCounterCount();
+    const totalQ = getTotalQueueCount();
+    return openCnt > 0 ? (totalQ / openCnt) : totalQ;
+  }
+
+  function renderUI() {
+    document.getElementById('clockText').textContent = formatGameTime(state.currentTime);
+    document.getElementById('moneyText').textContent = `NT$${state.money.toLocaleString()}`;
+    document.getElementById('revText').textContent = `NT$${state.revenue.toLocaleString()}`;
+    document.getElementById('highRevText').textContent = `NT$${state.highScore.toLocaleString()}`;
+
+    const onDuty = state.staff.filter(s => s.status !== 'OFF_DUTY');
+    const avgFatigue = onDuty.length > 0
+      ? Math.round(onDuty.reduce((a, b) => a + b.fatigue, 0) / onDuty.length)
+      : 0;
+    const energy = Math.max(0, 100 - avgFatigue);
+    document.getElementById('stEnergy').textContent = energy;
+    document.getElementById('barEnergy').style.width = `${energy}%`;
+
+    const rho = state.orStats.rho;
+    const flowScore = getOpenCounterCount() === 0 ? 0 : Math.max(10, Math.min(99, Math.round(100 - Math.max(0, rho - 0.5) * 90)));
+    document.getElementById('stFlow').textContent = flowScore;
+    document.getElementById('barFlow').style.width = `${flowScore}%`;
+
+    const sat = Math.round(state.satisfaction);
+    document.getElementById('stSat').textContent = sat;
+    document.getElementById('barSat').style.width = `${sat}%`;
+
+    const stockPct = Math.round(
+      (state.goods.reduce((sum, g) => sum + (g.front / g.maxFront), 0) / state.goods.length) * 100
+    );
+    document.getElementById('stStock').textContent = stockPct;
+    document.getElementById('barStock').style.width = `${stockPct}%`;
+
+    const totalQ = getTotalQueueCount();
+    const avgQ = getAvgQueuePerOpenCounter();
+    document.getElementById('stQueue').textContent = totalQ;
+    document.getElementById('barQueue').style.width = `${Math.min(100, (avgQ / 40) * 100)}%`;
+
+    document.getElementById('queueHud').innerHTML = `
+      <span>模型: <strong>多櫃檯排隊 (${getOpenCounterCount()}線)</strong></span>
+      <span>負荷率: <strong style="color:${rho >= 0.95 ? '#EF4444' : '#38E4AE'}">${(rho * 100).toFixed(0)}%</strong></span>
+      <span>均櫃排隊: <strong style="color:${avgQ > 35 ? '#EF4444' : '#FFD166'}">${avgQ.toFixed(1)}</strong> 人 (警戒 &gt;35)</span>
+    `;
+
+    const anyRestockingOrLow = state.goods.some(g => g.restocking || g.front <= 20);
+    document.getElementById('restockDot').classList.toggle('show', anyRestockingOrLow);
+
+    document.getElementById('teamRow').innerHTML = state.staff.map(s => {
+      let tagClass = 'working';
+      let tagText = '服務中';
+      let subAction = `${s.shiftText} · 點擊輪休`;
+      let slotExtra = '';
+
+      if (s.status === 'WORKING') {
+        tagClass = 'working';
+        tagText = `服務中 #${s.assignedCounterId}`;
+      } else if (s.status === 'GUIDE') {
+        tagClass = 'working';
+        tagText = '機動引導';
+      } else if (s.status === 'RESTING') {
+        tagClass = 'resting';
+        tagText = `輪休中 ${Math.ceil(s.restRemainSec)}s`;
+        subAction = '休息室恢復體力中';
+        slotExtra = 'resting locked';
+      } else if (s.status === 'RESTOCKING') {
+        tagClass = 'stocking';
+        tagText = '補貨中';
+        subAction = '倉庫搬運補貨中';
+        slotExtra = 'locked';
+      } else if (s.status === 'OFF_DUTY') {
+        tagClass = 'offduty';
+        tagText = '已下班';
+        subAction = s.shiftText;
+        slotExtra = 'offduty locked';
+      }
+
+      const stamina = Math.max(0, Math.round(100 - s.fatigue));
+      return `
+        <div class="member-slot ${slotExtra}" onclick="restStaff(${s.id})">
+          <span class="role-tag ${tagClass}">${tagText}</span>
+          <div class="member-circle">${s.emoji}</div>
+          <div class="member-name">${s.name} <span style="font-size:11px; color:var(--stage-gold);">⚡${stamina}</span></div>
+          <div class="member-sub">${subAction}</div>
+        </div>
+      `;
+    }).join('');
+
+    if (state.modalOpen && state.modalMode === 'inventory') {
+      updateInventoryProgressDisplay();
+    }
+  }
+
+  function selectZone(zone, btn) {
+    bgm.click();
+    state.focusedZone = zone;
+    document.querySelectorAll('.zone-pill').forEach(p => p.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
+
+  function restStaff(id) {
+    const s = state.staff.find(x => x.id === id);
+    if (!s) return;
+    if (s.status !== 'WORKING' && s.status !== 'GUIDE') return;
+
+    bgm.click();
+    const prevCounterId = s.assignedCounterId;
+    s.status = 'RESTING';
+    s.restRemainSec = 15;
+    s.assignedCounterId = null;
+
+    if (prevCounterId !== null) {
+      const cIdx = state.counters.findIndex(c => c.id === prevCounterId);
+      if (cIdx >= 0) {
+        state.counters[cIdx].status = 'CLOSED';
+        state.counters[cIdx].staffId = null;
+        rebalanceStaffToCounters();
+        if (state.counters[cIdx].status === 'CLOSED') {
+          jockeyQueueFromClosedCounter(cIdx);
+        }
+      }
+    }
+
+    document.getElementById('bannerMsg').textContent =
+      `💤 【${s.name}】已安排進入 Staff 休息室輪休（鎖定 0.5 小時），結束後體力將恢復 100%！`;
+    renderUI();
+  }
+
+  function addOneTempStaff() {
+    const idx = state.staff.length;
+    const tpl = staffTemplates[idx % staffTemplates.length];
+    state.staff.push({
+      id: idx + 1,
+      name: idx >= staffTemplates.length ? `支援店員${idx + 1}` : tpl.name,
+      emoji: '🧑🏻‍💼',
+      shirt: tpl.shirt,
+      shiftType: 'full',
+      shiftText: '臨時支援至打烊',
+      startMin: state.currentTime,
+      endMin: 1050,
+      status: 'GUIDE',
+      fatigue: 0,
+      restRemainSec: 0,
+      assignedCounterId: null,
+      returnCounterId: null,
+      isoX: 0.72 + (idx % 2) * 0.06,
+      isoY: 0.28
+    });
+    rebalanceStaffToCounters();
+  }
+
+  function hireTempStaff() {
+    if (state.money < 2500) {
+      document.getElementById('bannerMsg').textContent = '⚠️ 營運資金不足 NT$2,500，無法聘請臨時支援人員！';
+      bgm.alertChime();
+      return;
+    }
+    bgm.cashChime();
+    state.money -= 2500;
+    addOneTempStaff();
+    adjustAllFatigue(-5);
+    document.getElementById('bannerMsg').textContent = '🎉 扣款 NT$2,500 聘請 1 名臨時支援員工上線，團隊壓力 -5%！';
+    renderUI();
+  }
+
+  function addCounter() {
+    if (state.money < 4000) {
+      document.getElementById('bannerMsg').textContent = '⚠️ 營運資金不足 NT$4,000，無法加開結帳櫃檯！';
+      bgm.alertChime();
+      return;
+    }
+    if (state.counters.length >= 6) {
+      document.getElementById('bannerMsg').textContent = '⚠️ 場地空間已達上限（最多 6 座結帳櫃檯）！';
+      return;
+    }
+    bgm.cashChime();
+    state.money -= 4000;
+    const id = state.counters.length + 1;
+    state.counters.push({ id, status: 'CLOSED', staffId: null });
+    state.queues.push([]);
+    rebalanceStaffToCounters();
+    document.getElementById('bannerMsg').textContent = `🏪 扣款 NT$4,000 加開第 ${id} 號結帳櫃檯！`;
+    renderUI();
+  }
+
+  // =========================================================
+  // 7. 庫存與補貨進度條視窗 + 正中央緊急缺貨視窗
+  // =========================================================
+  function handleBackdropClick(e) {
+    if (e.target.id === 'modalLayer' && state.modalMode === 'inventory') {
+      closeModal();
+    }
+  }
+
+  function updateInventoryProgressDisplay() {
+    const availCount = state.staff.filter(s => s.status === 'GUIDE' || s.status === 'WORKING').length;
+    const warnBanner = document.getElementById('invNoWorkerWarn');
+    if (warnBanner) {
+      warnBanner.style.display = availCount === 0 ? 'block' : 'none';
+    }
+
+    state.goods.forEach(g => {
+      const cardEl = document.getElementById(`inv-card-${g.key}`);
+      if (!cardEl) return;
+      const stockLabel = document.getElementById(`inv-stock-${g.key}`);
+      const subLabel = document.getElementById(`inv-sub-${g.key}`);
+      const progBar = document.getElementById(`inv-bar-${g.key}`);
+
+      if (stockLabel) {
+        stockLabel.style.color = g.front === 0 ? '#EF4444' : (g.front <= 25 ? '#FFD166' : '#38E4AE');
+        stockLabel.textContent = `前台 ${g.front} / 倉庫 ${g.back}`;
+      }
+      if (g.restocking) {
+        if (subLabel) {
+          subLabel.textContent = `⏳ ${g.workerName} 正在進行${g.restockMode === 'local' ? '倉庫搬貨' : '遠端叫貨'}上架... (${g.restockPct}%)`;
+        }
+        if (progBar) {
+          progBar.style.width = `${g.restockPct}%`;
+        }
+      }
+    });
+  }
+
+  function openInventoryModal(isAutoAlert = false) {
+    if (isAutoAlert) bgm.alertChime();
+    else bgm.click();
+
+    state.modalOpen = true;
+    state.modalMode = 'inventory';
+    renderInventoryModalContent();
+    document.getElementById('modalLayer').classList.add('open');
+  }
+
+  function renderInventoryModalContent() {
+    const availWorkers = state.staff.filter(s => s.status === 'GUIDE' || s.status === 'WORKING');
+    const hasIdleOrWorkingStaff = availWorkers.length > 0;
+    const html = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span style="color:var(--stage-gold); font-size:12px; font-weight:800;">📦 官方周邊兩階段庫存管理</span>
+        <button class="zone-pill" onclick="closeModal()">關閉視窗</button>
+      </div>
+      <h3 class="serif" style="font-size:19px; font-weight:900; color:#FFF; margin-bottom:6px;">
+        官方周邊貨架補貨調度
+      </h3>
+      <p style="font-size:12.5px; color:var(--text-sub); line-height:1.55; margin-bottom:10px;">
+        每項商品可獨立指派員工補貨（耗時 <strong>0.5 小時 / 15秒</strong>），關閉此視窗後仍會在背景持續執行；若無空閒機動人員，將自動暫時抽調結帳店員並觸發隊伍平均轉移。
+      </p>
+      <div id="invNoWorkerWarn" style="display:${hasIdleOrWorkingStaff ? 'none' : 'block'}; background:rgba(239,68,68,0.2); border:1px solid #EF4444; color:#FCA5A5; font-size:12.5px; font-weight:800; padding:9px 12px; border-radius:12px; margin-bottom:8px;">
+        ⚠️ 目前所有員工皆在忙碌或輪休中，無法指派新的補貨任務！
+      </div>
+      ${state.goods.map(g => {
+        const isLocked = g.restocking || !hasIdleOrWorkingStaff;
+        const canLocal = !isLocked && g.back > 0;
+        const canRemote = !isLocked && state.money >= 2000;
+        const statusSub = g.restocking
+          ? `⏳ ${g.workerName} 正在進行${g.restockMode === 'local' ? '倉庫搬貨' : '遠端叫貨'}上架... (${g.restockPct}%)`
+          : (g.front === 0 ? '🚨 架上已完全售罄！請立即補貨' : `單價 NT$${g.price.toLocaleString()}`);
+
+        return `
+          <div id="inv-card-${g.key}" class="sheet-option ${g.restocking ? 'restocking-locked' : ''}" style="cursor:default; ${!g.restocking && g.front === 0 ? 'border-color:#EF4444;' : ''}">
+            <div style="display:flex; justify-content:space-between; font-weight:800; font-size:14px;">
+              <span>${g.icon} ${g.name}</span>
+              <span id="inv-stock-${g.key}" class="mono" style="color:${g.front === 0 ? '#EF4444' : (g.front <= 25 ? '#FFD166' : '#38E4AE')};">
+                前台 ${g.front} / 倉庫 ${g.back}
+              </span>
+            </div>
+            <div id="inv-sub-${g.key}" style="font-size:12px; color:${g.restocking ? '#FFD166' : (g.front === 0 ? '#FCA5A5' : 'var(--text-sub)')}; margin-top:4px;">
+              ${statusSub}
+            </div>
+            ${g.restocking ? `
+              <div class="restock-progress-wrap">
+                <div id="inv-bar-${g.key}" class="restock-progress-fill" style="width:${g.restockPct}%;"></div>
+              </div>
+            ` : `
+              <div style="display:flex; gap:8px; margin-top:10px;">
+                <button class="zone-pill" style="flex:1; text-align:center; border-color:var(--stage-purple); color:#FFF; ${!canLocal ? 'opacity:0.35; cursor:not-allowed;' : ''}"
+                        onclick="triggerRestock('${g.key}', 'local')" ${!canLocal ? 'disabled' : ''}>
+                  倉庫搬貨 (+${g.key === 'charm' ? 250 : 100}件 / 0.5h)
+                </button>
+                <button class="zone-pill" style="flex:1; text-align:center; border-color:var(--stage-pink); color:#FFF; ${!canRemote ? 'opacity:0.35; cursor:not-allowed;' : ''}"
+                        onclick="triggerRestock('${g.key}', 'remote')" ${!canRemote ? 'disabled' : ''}>
+                  遠端叫貨 ($2,000 / 0.5h)
+                </button>
+              </div>
+            `}
+          </div>
+        `;
+      }).join('')}
+    `;
+    document.getElementById('modalContent').innerHTML = html;
+  }
+
+  function openStockoutCenterAlert(itemKey) {
+    const item = state.goods.find(g => g.key === itemKey);
+    if (!item) return;
+    bgm.alertChime();
+    state.stockoutActiveKey = itemKey;
+
+    const hasWorker = state.staff.some(s => s.status === 'GUIDE' || s.status === 'WORKING');
+    const canLocal = hasWorker && item.back > 0 && !item.restocking;
+    const canRemote = hasWorker && state.money >= 2000 && !item.restocking;
+
+    document.getElementById('stockoutContent').innerHTML = `
+      <div class="alert-badge-pulse" style="margin-bottom:12px;">🚨 緊急缺貨警報 STOCKOUT ALERT 🚨</div>
+      <div style="font-size:44px; margin-bottom:8px;">${item.icon}</div>
+      <h3 class="serif" style="font-size:22px; font-weight:900; color:#FFF; margin-bottom:8px;">
+        ⚠️ 警告：【<span style="color:var(--stage-gold);">${item.name}</span>】前台架上已缺貨！
+      </h3>
+      <p style="font-size:13.5px; color:#FECDD3; line-height:1.6; background:rgba(0,0,0,0.35); padding:12px; border-radius:14px; border:1px solid rgba(239,68,68,0.45); margin-bottom:14px;">
+        缺貨狀態下 <strong style="color:#FFD166;">每 0.5 秒排隊人潮 +5%、顧客滿意度 -5%</strong>！<br>
+        後台倉庫目前庫存：<strong class="mono" style="color:var(--stage-gold);">${item.back} 件</strong>
+      </p>
+      <button class="sheet-option" style="text-align:center; background:linear-gradient(135deg, #EF4444, #FF4D94); border-color:#FFD166; font-weight:900;"
+              onclick="handleStockoutQuickAction('${item.key}', 'local')" ${!canLocal ? 'disabled' : ''}>
+        🏃 立即派員倉庫搬貨（+${item.key === 'charm' ? 250 : 100}件 / 需 0.5h 搬運時間）
+      </button>
+      <button class="sheet-option" style="text-align:center; background:linear-gradient(135deg, #7B2CBF, #9D4EDD); border-color:#FFD166; font-weight:900;"
+              onclick="handleStockoutQuickAction('${item.key}', 'remote')" ${!canRemote ? 'disabled' : ''}>
+        🚚 立即遠端緊急叫貨（$2,000 / 前台+${item.key === 'charm' ? 250 : 100}、後台+200 / 0.5h）
+      </button>
+      <button class="zone-pill" style="margin-top:12px; width:100%; padding:9px;" onclick="dismissStockoutCenterAlert()">
+        稍後手動處理（4 秒內不再彈窗，期間仍持續扣滿意度）
+      </button>
+    `;
+    document.getElementById('stockoutLayer').classList.add('open');
+  }
+
+  function handleStockoutQuickAction(key, mode) {
+    triggerRestock(key, mode);
+    closeStockoutCenterAlert();
+  }
+
+  function dismissStockoutCenterAlert() {
+    closeStockoutCenterAlert();
+    state.stockoutCooldown = 4.0;
+  }
+
+  function closeStockoutCenterAlert() {
+    state.stockoutActiveKey = null;
+    document.getElementById('stockoutLayer').classList.remove('open');
+  }
+
+  function triggerRestock(key, mode) {
+    const item = state.goods.find(g => g.key === key);
+    if (!item || item.restocking) return;
+    if (mode === 'local' && item.back <= 0) return;
+    if (mode === 'remote' && state.money < 2000) return;
+
+    let worker = state.staff.find(s => s.status === 'GUIDE');
+    let pulledCounterId = null;
+
+    if (!worker) {
+      const workingList = state.staff.filter(s => s.status === 'WORKING');
+      if (workingList.length === 0) {
+        document.getElementById('bannerMsg').textContent = '⚠️ 目前所有員工皆在忙碌或輪休中，無法指派補貨！';
+        renderUI();
+        return;
+      }
+      workingList.sort((a, b) => {
+        const qa = state.queues[(a.assignedCounterId || 1) - 1]?.length || 0;
+        const qb = state.queues[(b.assignedCounterId || 1) - 1]?.length || 0;
+        return qa - qb;
+      });
+      worker = workingList[0];
+      pulledCounterId = worker.assignedCounterId;
+    }
+
+    bgm.click();
+    if (mode === 'remote') {
+      state.money -= 2000;
+    }
+
+    item.restocking = true;
+    item.restockPct = 0;
+    item.workerName = worker.name;
+    item.restockMode = mode;
+
+    worker.status = 'RESTOCKING';
+    worker.assignedCounterId = null;
+    worker.returnCounterId = pulledCounterId;
+
+    if (pulledCounterId !== null) {
+      const cIdx = state.counters.findIndex(c => c.id === pulledCounterId);
+      if (cIdx >= 0) {
+        state.counters[cIdx].status = 'CLOSED';
+        state.counters[cIdx].staffId = null;
+        jockeyQueueFromClosedCounter(cIdx);
+        document.getElementById('bannerMsg').textContent =
+          `🏃 無空閒機動人員，暫時抽調第 ${pulledCounterId} 號櫃檯【${worker.name}】前往補貨【${item.name}】！`;
+      }
+    } else {
+      document.getElementById('bannerMsg').textContent =
+        `🏃 指派【${worker.name}】前往執行【${item.name}】${mode === 'local' ? '倉庫搬貨' : '遠端叫貨'}（預計 0.5 小時）...`;
+    }
+
+    if (state.modalOpen && state.modalMode === 'inventory') {
+      renderInventoryModalContent();
+    }
+    renderUI();
+
+    const durationMs = 15000;
+    const stepMs = 250;
+    let elapsed = 0;
+
+    const progTimer = setInterval(() => {
+      if (state.ended) {
+        clearInterval(progTimer);
+        return;
+      }
+      if (state.paused || state.modalMode === 'event') return;
+
+      elapsed += stepMs;
+      item.restockPct = Math.min(100, Math.round((elapsed / durationMs) * 100));
+      if (state.modalOpen && state.modalMode === 'inventory') {
+        updateInventoryProgressDisplay();
+      }
+
+      if (elapsed >= durationMs) {
+        clearInterval(progTimer);
+        item.restocking = false;
+        item.restockPct = 0;
+
+        const restockFrontAmt = item.key === 'charm' ? 250 : 100;
+        if (mode === 'local') {
+          const addAmt = Math.min(restockFrontAmt, item.back);
+          item.front += addAmt;
+          item.back -= addAmt;
+          document.getElementById('bannerMsg').textContent = `📦 倉庫搬貨完成！【${item.name}】前台架上已補充 +${addAmt} 件。`;
+        } else {
+          item.front += restockFrontAmt;
+          item.back += 200;
+          document.getElementById('bannerMsg').textContent = `🚚 遠端叫貨抵達！【${item.name}】前台 +${restockFrontAmt} 件、後台倉庫 +200 件。`;
+        }
+
+        if (worker.status === 'RESTOCKING') {
+          const retId = worker.returnCounterId;
+          worker.returnCounterId = null;
+          const retCounter = retId !== null ? state.counters.find(c => c.id === retId) : null;
+          if (retCounter && retCounter.status === 'CLOSED') {
+            worker.status = 'WORKING';
+            worker.assignedCounterId = retId;
+            retCounter.status = 'OPEN';
+            retCounter.staffId = worker.id;
+          } else {
+            worker.status = 'GUIDE';
+            rebalanceStaffToCounters();
+          }
+        }
+
+        bgm.cashChime();
+        if (state.modalOpen && state.modalMode === 'inventory') {
+          renderInventoryModalContent();
+        }
+        renderUI();
+      }
+    }, stepMs);
+  }
+
+  // =========================================================
+  // 8. 嚴格保留最原先的 10 個整點／半點突發事件
+  // =========================================================
+  const originalEventsDB = {
+    540: {
+      timeLabel: '09:00',
+      title: '員工遲到與場佈準備',
+      desc: '剛開門進行場佈與進貨時，2 名員工因交通塞車遲到半小時，現場有點混亂！',
+      options: [
+        {
+          label: '1. 現有人力高強度場佈',
+          sub: '不花錢，效率 -20%，員工壓力 +15%',
+          effect: () => {
+            state.efficiencyMultiplier = 0.8;
+            adjustAllFatigue(15);
+          }
+        },
+        {
+          label: '2. 招聘 1 名臨時工',
+          sub: '扣款 $2,500 (薪水 $1,500 + 懲罰 $1,000)，員工壓力 -5%',
+          effect: () => {
+            state.money -= 2500;
+            addOneTempStaff();
+            adjustAllFatigue(-5);
+          }
+        },
+        {
+          label: '3. 延後 15 分鐘開放隊伍',
+          sub: '確保場佈完成，但歌迷滿意度 -10%',
+          effect: () => {
+            state.satisfaction = Math.max(0, state.satisfaction - 10);
+          }
+        }
+      ]
+    },
+    600: {
+      timeLabel: '10:00',
+      title: '黃牛隊伍解壓縮事件',
+      desc: '排隊區發現有黃牛團體強行解壓縮插隊，現場歌迷開始躁動！',
+      options: [
+        {
+          label: '1. 派 2 名動線引導員強行處置',
+          sub: '成功驅離，歌迷滿意度 +5%',
+          effect: () => {
+            state.satisfaction = Math.min(100, state.satisfaction + 5);
+          }
+        },
+        {
+          label: '2. 急件調派人員拉設紅欄杆',
+          sub: '扣款 $5,000 封閉死角，滿意度 +15%、壓力 +5%',
+          effect: () => {
+            state.money -= 5000;
+            state.satisfaction = Math.min(100, state.satisfaction + 15);
+            adjustAllFatigue(5);
+          }
+        },
+        {
+          label: '3. 人力不足無視處理',
+          sub: '黃牛成功插隊，歌迷滿意度 -20%',
+          effect: () => {
+            state.satisfaction = Math.max(0, state.satisfaction - 20);
+          }
+        }
+      ]
+    },
+    660: {
+      timeLabel: '11:00',
+      title: 'POS 機系統大當機',
+      desc: '現場網路不穩導致所有櫃檯 POS 機斷線無法連線刷卡！',
+      options: [
+        {
+          label: '1. 緊急派工程師修復',
+          sub: '扣款 $10,000，半小時內修復',
+          effect: () => {
+            state.money -= 10000;
+          }
+        },
+        {
+          label: '2. 改用人工計算機/手寫結帳',
+          sub: '結帳速度 -50%，滿意度 -15%',
+          effect: () => {
+            state.checkoutDelayMultiplier = 0.5;
+            state.satisfaction = Math.max(0, state.satisfaction - 15);
+          }
+        },
+        {
+          label: '3. 強行重啟系統 (賭一把)',
+          sub: '50% 恢復(滿意度+5%)；50% 損壞改現金(滿意度-15%、壓力+10%)',
+          effect: () => {
+            if (Math.random() < 0.5) {
+              state.satisfaction = Math.min(100, state.satisfaction + 5);
+              document.getElementById('bannerMsg').textContent = '🍀 系統重啟幸運成功！滿意度 +5%';
+            } else {
+              state.satisfaction = Math.max(0, state.satisfaction - 15);
+              adjustAllFatigue(10);
+              state.checkoutDelayMultiplier = 0.75;
+              document.getElementById('bannerMsg').textContent = '💥 系統重啟失敗改採現金結帳！滿意度 -15%、壓力 +10%';
+            }
+          }
+        }
+      ]
+    },
+    720: {
+      timeLabel: '12:00',
+      title: '午餐輪休與午間人潮高峰',
+      desc: '正值中午員工用餐時間，附近用餐完畢的粉絲大幅湧入排隊區！',
+      options: [
+        {
+          label: '1. 發放便當與加班費 (全員不休)',
+          sub: '扣款 $5,000，滿意度 +10%、壓力 +10%',
+          effect: () => {
+            state.money -= 5000;
+            state.satisfaction = Math.min(100, state.satisfaction + 10);
+            adjustAllFatigue(10);
+          }
+        },
+        {
+          label: '2. 分兩批輪流用餐',
+          sub: '人力效果 -30%，壓力 -15%、滿意度 -5%',
+          effect: () => {
+            state.efficiencyMultiplier = 0.7;
+            adjustAllFatigue(-15);
+            state.satisfaction = Math.max(0, state.satisfaction - 5);
+          }
+        },
+        {
+          label: '3. 直接關閉店鋪 1 小時',
+          sub: '滿意度 -15%、壓力 -20%',
+          effect: () => {
+            state.satisfaction = Math.max(0, state.satisfaction - 15);
+            adjustAllFatigue(-20);
+            state.efficiencyMultiplier = 0;
+          }
+        }
+      ]
+    },
+    780: {
+      timeLabel: '13:00',
+      title: '工讀生找錯錢 / 拿錯尺寸',
+      desc: '因高強度結帳發生數起尺寸拿錯與找錯錢事件，歌迷折返回櫃檯理論堵住出口！',
+      options: [
+        {
+          label: '1. 設立獨立退換貨與客訴站',
+          sub: '扣款 $5,000，滿意度 +15%',
+          effect: () => {
+            state.money -= 5000;
+            state.satisfaction = Math.min(100, state.satisfaction + 15);
+          }
+        },
+        {
+          label: '2. 導入雙人交叉檢查',
+          sub: '結帳時間 +35%、壓力 +10%、滿意度 -15%',
+          effect: () => {
+            state.checkoutDelayMultiplier = 0.65;
+            adjustAllFatigue(10);
+            state.satisfaction = Math.max(0, state.satisfaction - 15);
+          }
+        },
+        {
+          label: '3. 讓櫃檯人員停下處置',
+          sub: '櫃檯癱瘓 10 分鐘，隊伍回堵，滿意度 -10%、壓力 +5%',
+          effect: () => {
+            state.satisfaction = Math.max(0, state.satisfaction - 10);
+            adjustAllFatigue(5);
+          }
+        }
+      ]
+    },
+    840: {
+      timeLabel: '14:00',
+      title: '天氣酷熱，排隊區粉絲中暑',
+      desc: '午後高溫酷熱，排隊區有歌迷體力不支暈倒！',
+      options: [
+        {
+          label: '1. 派機動人員協助並發送冰水',
+          sub: '扣款 $2,000 水資，滿意度 +15%',
+          effect: () => {
+            state.money -= 2000;
+            state.satisfaction = Math.min(100, state.satisfaction + 15);
+          }
+        },
+        {
+          label: '2. 協助叫救護車維護動線',
+          sub: '壓力 +5%',
+          effect: () => {
+            adjustAllFatigue(5);
+          }
+        },
+        {
+          label: '3. 忽視情況繼續販售',
+          sub: '滿意度 -25%，且 30% 機率爆發踩踏 Game Over',
+          effect: () => {
+            state.satisfaction = Math.max(0, state.satisfaction - 25);
+            if (Math.random() < 0.3) {
+              triggerGameOver('排隊區爆發重大推擠與踩踏安全事故！');
+            }
+          }
+        }
+      ]
+    },
+    900: {
+      timeLabel: '15:00',
+      title: '發現批次瑕疵品 (手燈有污漬)',
+      desc: '開箱發現有一批手燈表面有污漬，且已有 50 件瑕疵品流出！',
+      options: [
+        {
+          label: '1. 全面回收暫停販售並退換貨',
+          sub: '扣款補償 $75,000，壓力 +5%',
+          effect: () => {
+            state.money -= 75000;
+            adjustAllFatigue(5);
+          }
+        },
+        {
+          label: '2. 宣佈限量版打九折',
+          sub: '扣款成本 $7,500，滿意度 -5%',
+          effect: () => {
+            state.money -= 7500;
+            state.satisfaction = Math.max(0, state.satisfaction - 5);
+          }
+        },
+        {
+          label: '3. 裝作沒看見，繼續原價販售',
+          sub: '被歌迷發現爆料，滿意度 -15%',
+          effect: () => {
+            state.satisfaction = Math.max(0, state.satisfaction - 15);
+          }
+        }
+      ]
+    },
+    960: {
+      timeLabel: '16:00',
+      title: '歌迷地攤佔用官方排隊動線',
+      desc: '發放自製應援物吸引數百人圍觀，將官方隊伍入口完全堵死！',
+      options: [
+        {
+          label: '1. 劃定「應援物專用發放特區」',
+          sub: '扣款 $10,000，滿意度 +15%',
+          effect: () => {
+            state.money -= 10000;
+            state.satisfaction = Math.min(100, state.satisfaction + 15);
+          }
+        },
+        {
+          label: '2. 保全強制驅離清理地攤',
+          sub: '滿意度 -15%',
+          effect: () => {
+            state.satisfaction = Math.max(0, state.satisfaction - 15);
+          }
+        },
+        {
+          label: '3. 任由應援攤位繼續圍觀',
+          sub: '隊伍移動速度 -50%，滿意度 -15%',
+          effect: () => {
+            state.queueRateMultiplier = 0.5;
+            state.satisfaction = Math.max(0, state.satisfaction - 15);
+          }
+        }
+      ]
+    },
+    1020: {
+      timeLabel: '17:00',
+      title: '關櫃倒數半小時，人潮壓線回堵',
+      desc: '距離關櫃僅剩半小時，現場仍有數百名 VIP 歌迷壓線排隊！',
+      options: [
+        {
+          label: '1. 臨時加開櫃檯與聘請臨時工',
+          sub: '扣款 $50,000，滿意度 +15%、壓力 -10%',
+          effect: () => {
+            state.money -= 50000;
+            if (state.counters.length < 6) {
+              const id = state.counters.length + 1;
+              state.counters.push({ id, status: 'CLOSED', staffId: null });
+              state.queues.push([]);
+            }
+            addOneTempStaff();
+            state.satisfaction = Math.min(100, state.satisfaction + 15);
+            adjustAllFatigue(-10);
+          }
+        },
+        {
+          label: '2. 全員引導員安撫並截斷隊伍',
+          sub: '滿意度 -8%',
+          effect: () => {
+            state.satisfaction = Math.max(0, state.satisfaction - 8);
+          }
+        },
+        {
+          label: '3. 放任人潮擠爆結帳區',
+          sub: '平均每櫃排隊超過 35 人時，滿意度持續扣減',
+          effect: () => {}
+        }
+      ]
+    },
+    1050: {
+      timeLabel: '17:30',
+      title: '17:30 終極關櫃抉擇 (最終事件)',
+      desc: '已到原定關櫃時間！現場仍有上百名歌迷未結帳。',
+      options: [
+        {
+          label: '1. 準時 17:30 強制關櫃',
+          sub: '滿意度 -30%、壓力 -10%',
+          effect: () => {
+            state.satisfaction = Math.max(0, state.satisfaction - 30);
+            adjustAllFatigue(-10);
+            finishGame();
+          }
+        },
+        {
+          label: '2. 宣佈延長販售時間至 18:30',
+          sub: '扣款全體加班費 $10,000，滿意度 +15%、壓力 +15%',
+          effect: () => {
+            state.money -= 10000;
+            state.satisfaction = Math.min(100, state.satisfaction + 15);
+            adjustAllFatigue(15);
+            state.isOvertime = true;
+            finishGame();
+          }
+        },
+        {
+          label: '3. 僅開放單一品項快速結帳通道',
+          sub: '滿意度 -5%',
+          effect: () => {
+            state.satisfaction = Math.max(0, state.satisfaction - 5);
+            finishGame();
+          }
+        }
+      ]
+    }
+  };
+
+  function adjustAllFatigue(delta) {
+    state.staff.forEach(s => {
+      if (s.status !== 'OFF_DUTY') {
+        s.fatigue = Math.max(0, Math.min(100, s.fatigue + delta));
+      }
+    });
+  }
+
+  function openScheduledEventModal(ev) {
+    bgm.alertChime();
+    state.modalOpen = true;
+    state.modalMode = 'event';
+    window._currentEventOpts = ev.options;
+
+    document.getElementById('modalContent').innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div class="alert-badge-pulse">📢 ${ev.timeLabel} 突發事件通知</div>
+        <span style="font-size:12px; color:var(--stage-gold); font-weight:700;">請立即決策</span>
+      </div>
+      <h3 class="serif" style="font-size:20px; font-weight:900; margin-bottom:8px; color:var(--stage-gold);">${ev.title}</h3>
+      <p style="font-size:13.5px; color:var(--text-sub); line-height:1.6; margin-bottom:10px; background:rgba(0,0,0,0.3); padding:12px; border-radius:14px;">
+        ${ev.desc}
+      </p>
+      ${ev.options.map((opt, idx) => `
+        <button class="sheet-option" onclick="resolveScheduledEvent(${idx})">
+          <div style="font-weight:800; font-size:14px; color:var(--stage-gold);">${opt.label}</div>
+          <div style="font-size:12px; color:var(--text-sub); margin-top:3px;">${opt.sub}</div>
+        </button>
+      `).join('')}
+    `;
+    document.getElementById('modalLayer').classList.add('open');
+  }
+
+  function resolveScheduledEvent(idx) {
+    const opts = window._currentEventOpts;
+    if (!opts || !opts[idx]) return;
+    bgm.cashChime();
+    closeModal();
+    opts[idx].effect();
+    if (!state.ended) {
+      document.getElementById('bannerMsg').textContent = `📢 已執行決策：${opts[idx].label}`;
+      renderUI();
+    }
+  }
+
+  function closeModal() {
+    state.modalOpen = false;
+    state.modalMode = null;
+    document.getElementById('modalLayer').classList.remove('open');
+  }
+
+  // =========================================================
+  // 9. 遊戲結束與可選工管分析報表彈窗
+  // =========================================================
+  function triggerGameOver(reason) {
+    if (state.ended) return;
+    state.ended = true;
+    closeStockoutCenterAlert();
+    renderEndScreenModal('💥 營運提前終止 (GAME OVER)', reason, 'C');
+  }
+
+  function finishGame() {
+    if (state.ended) return;
+    state.ended = true;
+    closeStockoutCenterAlert();
+
+    let grade = 'C';
+    let title = '平穩落幕 · 完成今日周邊任務';
+    if (state.revenue >= 2000000 && state.satisfaction >= 80) {
+      grade = 'S';
+      title = '👑 S 級傳奇總指揮 · 紫金光海完美締造！';
+    } else if (state.revenue >= 1500000 && state.satisfaction >= 60) {
+      grade = 'A';
+      title = '🌟 A 級王牌店長 · 營收與口碑雙贏！';
+    } else if (state.revenue >= 800000 && state.satisfaction < 40) {
+      grade = 'B';
+      title = '💦 B 級爆單血汗營運 · 荷包滿滿但粉絲略疲憊';
+    } else if (state.revenue >= 800000) {
+      grade = 'B';
+      title = '✨ B 級稱職指揮官 · 順利達成銷售目標';
+    }
+
+    const reason = `${state.isOvertime ? '18:30 加班延長場圓滿落幕' : '17:30 演唱會正式開演'}，周邊商店完成結算！`;
+    renderEndScreenModal(title, reason, grade);
+  }
+
+  function renderEndScreenModal(title, reason, grade) {
+    const n = Math.max(1, state.orStats.samples);
+    const avgLambda = (state.orStats.sumLambda / n).toFixed(1);
+    const avgMu = (state.orStats.sumMu / n).toFixed(1);
+    const avgRho = ((state.orStats.sumRho / n) * 100).toFixed(1);
+    const avgWq = state.orStats.totalServed > 0
+      ? (state.orStats.totalWaitMin / state.orStats.totalServed).toFixed(1)
+      : '0.0';
+
+    state.modalOpen = true;
+    state.modalMode = 'end';
+    document.getElementById('modalContent').innerHTML = `
+      <div style="text-align:center;">
+        <div class="setup-badge" style="margin:0 auto 10px;">🏁 營運結算報告</div>
+        <h3 class="serif" style="font-size:21px; font-weight:900; color:var(--stage-gold); margin-bottom:6px;">${title}</h3>
+        <p style="font-size:13px; color:var(--text-sub); margin-bottom:14px;">${reason}</p>
+
+        <div style="display:inline-flex; flex-direction:column; align-items:center; justify-content:center; width:82px; height:82px; border-radius:50%; background:linear-gradient(135deg, #FFD166, #FF4D94); padding:3px; margin-bottom:14px;">
+          <div style="width:100%; height:100%; border-radius:50%; background:#140E26; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+            <span style="font-size:10px; color:var(--text-sub);">綜合評級</span>
+            <span class="cinzel" style="font-size:32px; font-weight:900; color:var(--stage-gold);">${grade}</span>
+          </div>
+        </div>
+
+        <div class="or-grid" style="margin-bottom:14px;">
+          <div class="or-cell">
+            <div style="font-size:11px; color:var(--text-sub);">周邊總營業額</div>
+            <div class="mono" style="font-size:15px; font-weight:900; color:var(--emerald);">NT$${state.revenue.toLocaleString()}</div>
+          </div>
+          <div class="or-cell">
+            <div style="font-size:11px; color:var(--text-sub);">歷史最高紀錄</div>
+            <div class="mono" style="font-size:15px; font-weight:900; color:var(--stage-gold);">NT$${state.highScore.toLocaleString()}</div>
+          </div>
+          <div class="or-cell">
+            <div style="font-size:11px; color:var(--text-sub);">最終粉絲滿意度</div>
+            <div class="mono" style="font-size:15px; font-weight:900; color:var(--stage-pink);">${Math.round(state.satisfaction)}%</div>
+          </div>
+          <div class="or-cell">
+            <div style="font-size:11px; color:var(--text-sub);">剩餘營運資金</div>
+            <div class="mono" style="font-size:15px; font-weight:900; color:#FFF;">NT$${state.money.toLocaleString()}</div>
+          </div>
+        </div>
+
+        <button class="zone-pill" style="width:100%; padding:10px; border-color:var(--stage-purple); color:var(--stage-gold); margin-bottom:10px;"
+                onclick="toggleOrReportPanel()">
+          📊 查看工管營運分析報表（多櫃檯排隊與排程理論指標）
+        </button>
+
+        <div id="orReportPanel" style="display:none; background:rgba(12,9,24,0.92); border:1px solid var(--border-glow); border-radius:16px; padding:12px; margin-bottom:12px; text-align:left;">
+          <div style="font-size:12px; font-weight:800; color:var(--emerald); margin-bottom:6px;">
+            📐 作業研究與排程理論分析 (多櫃檯排隊模型 · 利特爾法則 L = λW)
+          </div>
+          <div class="or-grid">
+            <div class="or-cell">
+              <div style="font-size:10.5px; color:var(--text-sub);">平均顧客到達率 λ</div>
+              <div class="mono" style="font-size:13px; font-weight:800;">${avgLambda} 人/hr</div>
+            </div>
+            <div class="or-cell">
+              <div style="font-size:10.5px; color:var(--text-sub);">平均有效服務率 μ</div>
+              <div class="mono" style="font-size:13px; font-weight:800; color:var(--emerald);">${avgMu} 人/hr</div>
+            </div>
+            <div class="or-cell">
+              <div style="font-size:10.5px; color:var(--text-sub);">平均系統利用率 ρ</div>
+              <div class="mono" style="font-size:13px; font-weight:800; color:var(--stage-gold);">${avgRho}%</div>
+            </div>
+            <div class="or-cell">
+              <div style="font-size:10.5px; color:var(--text-sub);">顧客平均等待時間 Wq</div>
+              <div class="mono" style="font-size:13px; font-weight:800; color:var(--stage-pink);">${avgWq} 分鐘</div>
+            </div>
+            <div class="or-cell">
+              <div style="font-size:10.5px; color:var(--text-sub);">隊伍換隊轉移次數</div>
+              <div class="mono" style="font-size:13px; font-weight:800;">${state.orStats.jockeyingCount} 人次</div>
+            </div>
+            <div class="or-cell">
+              <div style="font-size:10.5px; color:var(--text-sub);">架上缺貨總時長</div>
+              <div class="mono" style="font-size:13px; font-weight:800; color:#EF4444;">${state.orStats.stockoutSec.toFixed(1)} 秒</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="start-game-btn" onclick="location.reload()">🔄 重新配置並再次挑戰</button>
+      </div>
+    `;
+    document.getElementById('modalLayer').classList.add('open');
+  }
+
+  function toggleOrReportPanel() {
+    const panel = document.getElementById('orReportPanel');
+    if (!panel) return;
+    panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+  }
+
+  document.getElementById('bgmBtn').addEventListener('click', (e) => {
+    const active = bgm.toggle();
+    e.currentTarget.textContent = active ? '🎵' : '🔇';
+    e.currentTarget.classList.toggle('active', active);
+  });
+
+  // =========================================================
+  // 10. 連續時間平滑模擬主迴圈 (每 0.5 秒結算一次，每 15 秒 = 遊戲 30 分鐘)
+  // =========================================================
+  setInterval(() => {
+    if (!state.started || state.paused || state.ended || state.modalMode === 'event') return;
+
+    const dt = 0.5;
+    state.currentTime += 1;
+
+    // 1. 檢查兼職工讀生上下班時段
+    let shiftChanged = false;
+    state.staff.forEach(s => {
+      if (s.shiftType === 'late_pt' && s.status === 'OFF_DUTY' && state.currentTime >= s.startMin && state.currentTime < s.endMin) {
+        s.status = 'GUIDE';
+        s.fatigue = 0;
+        shiftChanged = true;
+        document.getElementById('bannerMsg').textContent = `🕒 午晚班工讀生【${s.name}】已準時報到上線！`;
+      } else if (s.shiftType === 'early_pt' && s.status !== 'OFF_DUTY' && state.currentTime >= s.endMin) {
+        const prevC = s.assignedCounterId;
+        s.status = 'OFF_DUTY';
+        s.assignedCounterId = null;
+        shiftChanged = true;
+        document.getElementById('bannerMsg').textContent = `👋 早班工讀生【${s.name}】班表時間結束已下班。`;
+        if (prevC !== null) {
+          const cIdx = state.counters.findIndex(c => c.id === prevC);
+          if (cIdx >= 0) {
+            state.counters[cIdx].status = 'CLOSED';
+            state.counters[cIdx].staffId = null;
+            rebalanceStaffToCounters();
+            if (state.counters[cIdx].status === 'CLOSED') {
+              jockeyQueueFromClosedCounter(cIdx);
+            }
+          }
+        }
+      }
+    });
+    if (shiftChanged) rebalanceStaffToCounters();
+
+    // 2. 更新員工疲勞度與輪休倒數
+    const loadRatio = Math.min(2.0, Math.max(0.5, state.orStats.rho));
+    let needRebalance = false;
+    state.staff.forEach(s => {
+      if (s.status === 'WORKING') {
+        s.fatigue = Math.min(100, s.fatigue + 0.50 * loadRatio * dt);
+      } else if (s.status === 'GUIDE') {
+        s.fatigue = Math.min(100, s.fatigue + 0.22 * dt);
+      } else if (s.status === 'RESTING') {
+        s.restRemainSec -= dt;
+        if (s.restRemainSec <= 0) {
+          s.restRemainSec = 0;
+          s.fatigue = 0;
+          s.status = 'GUIDE';
+          needRebalance = true;
+          document.getElementById('bannerMsg').textContent = `⚡ 【${s.name}】輪休結束，體力恢復 100% 並自動回到崗位！`;
+        }
+      }
+    });
+    if (needRebalance) rebalanceStaffToCounters();
+
+    // 3. 到達率 λ 與有效服務率 μ_eff 計算 (疲勞度折減結帳速度)
+    const isPeak = state.currentTime >= 960;
+    document.getElementById('clockSubText').textContent = isPeak ? 'CONCERT POP-UP · 散場前尖峰潮' : 'CONCERT POP-UP · 正常營業中';
+
+    const baseLambdaPerMin = isPeak ? 6.0 : 3.2;
+    const lambdaPerMin = baseLambdaPerMin * state.trafficModifier * state.queueRateMultiplier;
+
+    const baseMuPerStaff = 1.45 * state.efficiencyMultiplier * state.checkoutDelayMultiplier;
+    let totalMuPerMin = 0;
+
+    state.counters.forEach((c) => {
+      if (c.status !== 'OPEN') return;
+      const worker = state.staff.find(s => s.id === c.staffId && s.status === 'WORKING');
+      if (!worker) return;
+      const effMu = baseMuPerStaff * (1 - 0.5 * (worker.fatigue / 100));
+      totalMuPerMin += effMu;
+    });
+
+    const rho = totalMuPerMin > 0 ? (lambdaPerMin / totalMuPerMin) : 2.0;
+    state.orStats.lambdaPerHour = Math.round(lambdaPerMin * 60);
+    state.orStats.muPerHour = Math.round(totalMuPerMin * 60);
+    state.orStats.rho = rho;
+    state.orStats.samples++;
+    state.orStats.sumLambda += lambdaPerMin * 60;
+    state.orStats.sumMu += totalMuPerMin * 60;
+    state.orStats.sumRho += Math.min(2.5, rho);
+
+    // 4. 新顧客依 Poisson 到達並採 Shortest Queue First 加入最短隊伍
+    const arrivals = samplePoisson(lambdaPerMin);
+    for (let i = 0; i < arrivals; i++) {
+      enqueueCustomerSQF();
+    }
+
+    // 5. 各開放櫃檯依有效服務率進行結帳與扣減貨架庫存
+    state.queues.forEach(q => q.forEach(f => f.waitMin += 1));
+
+    state.counters.forEach((c, idx) => {
+      if (c.status !== 'OPEN') return;
+      const worker = state.staff.find(s => s.id === c.staffId && s.status === 'WORKING');
+      if (!worker) return;
+
+      const effMu = baseMuPerStaff * (1 - 0.5 * (worker.fatigue / 100));
+      const served = Math.min(state.queues[idx].length, samplePoisson(effMu));
+
+      for (let s = 0; s < served; s++) {
+        const fan = state.queues[idx].shift();
+        if (!fan) break;
+        state.orStats.totalServed++;
+        state.orStats.totalWaitMin += fan.waitMin;
+
+        const pool = [0, 0, 1, 1, 2, 2, 2, 2];
+        const qty = Math.floor(Math.random() * 3) + 1;
+        let orderAmt = 0;
+
+        for (let k = 0; k < qty; k++) {
+          const item = state.goods[pool[Math.floor(Math.random() * pool.length)]];
+          if (item.front > 0) {
+            item.front--;
+            orderAmt += item.price;
+          } else {
+            state.satisfaction = Math.max(0, state.satisfaction - 0.5);
+          }
+        }
+
+        if (orderAmt > 0) {
+          state.money += orderAmt;
+          state.revenue += orderAmt;
+          if (state.revenue > state.highScore) {
+            state.highScore = state.revenue;
+            localStorage.setItem('concert_merch_highscore', String(state.highScore));
+          }
+          const { u: cu, v: cv } = getCounterCoords(idx);
+          const pos = toIso(cu, cv, 25);
+          state.floatingTexts.push({ x: pos.x, y: pos.y, text: `+$${orderAmt.toLocaleString()}`, alpha: 1 });
+        }
+      }
+    });
+
+    // 6. 缺貨檢查與正中央高醒目度警告彈窗
+    if (state.stockoutCooldown > 0) state.stockoutCooldown -= dt;
+    const emptyUnattended = state.goods.find(g => g.front === 0 && !g.restocking);
+    const emptyRestocking = state.goods.find(g => g.front === 0 && g.restocking);
+
+    if (emptyUnattended) {
+      state.orStats.stockoutSec += dt;
+      state.satisfaction = Math.max(0, state.satisfaction - 5);
+      state.trafficModifier = Math.min(2.2, state.trafficModifier * 1.05);
+      if (state.stockoutCooldown <= 0 && state.stockoutActiveKey === null && !state.modalOpen) {
+        openStockoutCenterAlert(emptyUnattended.key);
+      }
+    } else if (emptyRestocking) {
+      state.orStats.stockoutSec += dt;
+      state.satisfaction = Math.max(0, state.satisfaction - 1);
+    }
+
+    // 7. 擁擠懲罰：平均每櫃排隊人數超過 35 人時，每 3 秒扣滿意度 10%、加壓力 10%
+    if (getAvgQueuePerOpenCounter() > 35) {
+      state.crowdPenaltyTimer += dt;
+      if (state.crowdPenaltyTimer >= 3.0) {
+        state.crowdPenaltyTimer = 0;
+        state.satisfaction = Math.max(0, state.satisfaction - 10);
+        adjustAllFatigue(10);
+        document.getElementById('bannerMsg').textContent = '⚠️ 警告！平均每櫃排隊超過 35 人，歌迷不滿 (-10%) 且員工疲勞大幅上升！';
+        bgm.alertChime();
+      }
+    } else {
+      state.crowdPenaltyTimer = 0;
+    }
+
+    // 8. 檢查原版 10 個整點／半點事件
+    const ev = originalEventsDB[state.currentTime];
+    if (ev && !state.triggeredEvents[state.currentTime]) {
+      state.triggeredEvents[state.currentTime] = true;
+      closeStockoutCenterAlert();
+      openScheduledEventModal(ev);
+    }
+
+    // 9. 檢查失敗條件 (資金歸零、滿意度歸零、員工過勞罷工)
+    const onDuty = state.staff.filter(s => s.status !== 'OFF_DUTY');
+    const avgFatigue = onDuty.length > 0 ? (onDuty.reduce((a, b) => a + b.fatigue, 0) / onDuty.length) : 0;
+
+    if (state.money < 0) {
+      triggerGameOver('資金破產（營運資金不足），快閃店被迫中止營業！');
+    } else if (state.satisfaction <= 0) {
+      triggerGameOver('歌迷滿意度降至 0%，現場發生嚴重抗議暴動！');
+    } else if (avgFatigue >= 100) {
+      triggerGameOver('員工壓力值達 100%（體力耗盡），全體集體罷工！');
+    }
+
+    renderUI();
+  }, 500);
+
+  function initInitialFans() {
+    for (let i = 0; i < Math.min(15, getOpenCounterCount() * 5); i++) {
+      enqueueCustomerSQF();
+    }
+    state.browsingFans = [
+      { u: 0.22, v: 0.68, color: '#FF4D94' },
+      { u: 0.36, v: 0.72, color: '#C77DFF' },
+      { u: 0.50, v: 0.65, color: '#56CFE1' }
+    ];
+  }
+
+
+  // =========================================================
+  // 11. 第一次遊玩：遊戲說明彈窗與互動式按鍵導覽
+  // =========================================================
+  const TOUR_STEPS = [
+    {
+      selector: '#inventoryBtn',
+      title: '📦 周邊庫存與補貨',
+      desc: '點擊開啟貨架補貨視窗，可指派員工「倉庫搬貨」或「遠端叫貨」（耗時 0.5h）。若商品缺貨或補貨中，右上角會亮起閃爍紅點。'
+    },
+    {
+      selector: '#pauseBtn',
+      title: '⏸️ 暫停 / 繼續模擬',
+      desc: '隨時暫停或繼續遊戲時間、顧客到達與結帳流程，方便你從容觀察現場狀況並思考調度策略。'
+    },
+    {
+      selector: '#bgmBtn',
+      title: '🔇 背景旋律開關',
+      desc: '點擊可開啟或靜音 Web Audio 合成的巡演夜場背景音樂，以及點擊與警報音效。'
+    },
+    {
+      selector: '#zonePills',
+      title: '🗺️ 場館分區導覽',
+      desc: '點擊切換「全店俯瞰」、「周邊展示區」、「結帳櫃檯區」、「滿載後台倉」與「Staff 休息室」，畫布上會顯示動態定位圖釘。'
+    },
+    {
+      selector: '#quickActionsBar',
+      title: '⚡ 臨時支援與加開櫃檯',
+      desc: '人潮過多時，可隨時扣款「+ 招聘臨時工 ($2,500)」或「+ 加開櫃檯 ($4,000)」來舒緩排隊壓力。'
+    },
+    {
+      selector: '#teamRow',
+      title: '👥 員工狀態與輪休調度',
+      desc: '查看每位員工的班表、狀態與個人體力。點擊在勤員工頭像，可安排進入休息室輪休 15 秒恢復 100% 體力！'
+    }
+  ];
+
+  let tourIndex = 0;
+  let tourPausedByUs = false;
+
+  function openTutorialModal(isAutoFirstTime = false) {
+    if (!isAutoFirstTime) bgm.click();
+    if (state.started && !state.paused && !state.ended) {
+      state.paused = true;
+      tourPausedByUs = true;
+      document.getElementById('pauseBtn').textContent = '▶️';
+    }
+    document.getElementById('tutorialLayer').classList.add('open');
+  }
+
+  function closeTutorialModal() {
+    document.getElementById('tutorialLayer').classList.remove('open');
+    localStorage.setItem('concert_merch_seen_tutorial', '1');
+    if (tourPausedByUs && state.started && !state.ended && !state.modalOpen) {
+      state.paused = false;
+      tourPausedByUs = false;
+      document.getElementById('pauseBtn').textContent = '⏸️';
+    }
+  }
+
+  function startInteractiveTour() {
+    bgm.click();
+    document.getElementById('tutorialLayer').classList.remove('open');
+    localStorage.setItem('concert_merch_seen_tutorial', '1');
+    tourIndex = 0;
+    if (state.started && !state.paused && !state.ended) {
+      state.paused = true;
+      tourPausedByUs = true;
+      document.getElementById('pauseBtn').textContent = '▶️';
+    }
+    document.getElementById('tourOverlay').classList.add('open');
+    renderTourStep();
+  }
+
+  function moveTourStep(delta) {
+    bgm.click();
+    const next = tourIndex + delta;
+    if (next < 0) return;
+    if (next >= TOUR_STEPS.length) {
+      endInteractiveTour();
+      return;
+    }
+    tourIndex = next;
+    renderTourStep();
+  }
+
+  function renderTourStep() {
+    const step = TOUR_STEPS[tourIndex];
+    const target = document.querySelector(step.selector);
+    if (!target) {
+      endInteractiveTour();
+      return;
+    }
+
+    // 先立即捲動到位，避免 smooth scroll 尚未結束導致 getBoundingClientRect() 取得舊座標
+    target.scrollIntoView({ behavior: 'auto', block: 'center' });
+
+    const rect = target.getBoundingClientRect();
+    const pad = 6;
+    const spot = document.getElementById('tourSpotlight');
+    spot.style.left = `${Math.max(4, rect.left - pad)}px`;
+    spot.style.top = `${Math.max(4, rect.top - pad)}px`;
+    spot.style.width = `${Math.max(24, rect.width + pad * 2)}px`;
+    spot.style.height = `${Math.max(24, rect.height + pad * 2)}px`;
+
+    document.getElementById('tourStepBadge').textContent = `按鍵導覽 ${tourIndex + 1} / ${TOUR_STEPS.length}`;
+    document.getElementById('tourTitle').textContent = step.title;
+    document.getElementById('tourDesc').textContent = step.desc;
+    document.getElementById('tourPrevBtn').style.visibility = tourIndex === 0 ? 'hidden' : 'visible';
+    document.getElementById('tourNextBtn').textContent = tourIndex === TOUR_STEPS.length - 1 ? '完成開始遊戲' : '下一步';
+
+    const tip = document.getElementById('tourTooltip');
+    tip.style.display = 'block';
+    tip.style.visibility = 'visible';
+    tip.style.opacity = '1';
+
+    requestAnimationFrame(() => {
+      const tipRect = tip.getBoundingClientRect();
+      const tipW = tipRect.width || Math.min(320, window.innerWidth - 24);
+      const tipH = tipRect.height || 170;
+
+      let left = rect.left + rect.width / 2 - tipW / 2;
+      left = Math.max(12, Math.min(left, window.innerWidth - tipW - 12));
+
+      let top = rect.bottom + 14;
+      if (top + tipH > window.innerHeight - 12) {
+        top = rect.top - tipH - 14;
+      }
+      top = Math.max(12, Math.min(top, window.innerHeight - tipH - 12));
+
+      tip.style.left = `${left}px`;
+      tip.style.top = `${top}px`;
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.getElementById('tourOverlay').classList.contains('open')) {
+      endInteractiveTour();
+    }
+  });
+
+  function endInteractiveTour() {
+    document.getElementById('tourOverlay').classList.remove('open');
+    if (tourPausedByUs && state.started && !state.ended && !state.modalOpen) {
+      state.paused = false;
+      tourPausedByUs = false;
+      document.getElementById('pauseBtn').textContent = '⏸️';
+    }
+  }
+
+  window.addEventListener('resize', () => {
+    if (document.getElementById('tourOverlay').classList.contains('open')) {
+      renderTourStep();
+    }
+  });
+
+  // 覆寫 startGame 尾端：每次進入遊戲皆自動跳出說明與按鍵導覽提示
+  const _origStartGame = startGame;
+  startGame = function() {
+    _origStartGame();
+    setTimeout(() => openTutorialModal(true), 250);
+  };
+
+  updateSetupUI();
+</script>
+</body>
+</html>
